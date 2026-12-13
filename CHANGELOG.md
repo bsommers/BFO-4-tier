@@ -10,6 +10,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
 - GitHub Pages site in `docs/` with an in-page Markdown viewer.
 - Two articles on a four-tier ontology for software delivery, with two diagrams.
 - Articles are readable on the site.
+- Apache License 2.0.
 
 ### Changed
 

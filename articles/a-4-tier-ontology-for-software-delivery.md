@@ -2,7 +2,7 @@
 
 A release goes wrong at night. The source host knows which commit was merged. The build system knows which run produced an image. The cluster knows what is running, the scanner knows what is vulnerable, the pager knows who was woken, and the security team has its own case file. Each tool is right about its own part, and none of them can say how the parts connect.
 
-A [4-tier ontology](what-is-a-4-tier-ontology.md) gives those parts one shared structure. This article walks through such a model for a software company: cloud infrastructure, build and deployment, security scanning, operations, incident response and the product itself. The model is a companion example to this repository's hotel demo. Its files are not part of this repository, and its people, hosts and numbers are invented.
+A [4-tier ontology](what-is-a-4-tier-ontology.md) gives those parts one shared structure. This article walks through such a model for a software company: cloud infrastructure, build and deployment, security scanning, operations, incident response and the product itself. The model is a companion example to this repository's hotel demo. It is built by [one source file](https://github.com/bsommers/ontology-graph-visualizer/blob/7dbc082/src/ingest/saasDevOpsStack.ts) in the ontology graph visualizer, not by anything in this repository, and its people, hosts and numbers are invented.
 
 ## The Four Tiers
 

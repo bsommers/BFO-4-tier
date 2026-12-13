@@ -97,4 +97,10 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 | `events/`, `schemas/`, `docs/class/` | placeholders for later tasks |
 | `output/` | generated files, not tracked |
 
-All people, rooms and numbers in the data are invented. The repository has no license file yet.
+All people, rooms and numbers in the data are invented.
+
+## License
+
+[Apache License 2.0](LICENSE). The BFO terms this demo reuses come from
+[Basic Formal Ontology](https://github.com/BFO-ontology/BFO-2020), published under CC BY 4.0, and
+the third-party libraries and styles bundled for the site keep their own licenses.

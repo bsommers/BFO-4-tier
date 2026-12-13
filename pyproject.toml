@@ -3,6 +3,7 @@ name = "ontology4tier"
 version = "0.1.0"
 description = "Demo of a 4-tier ontology across hotel, smart-building and network-security data"
 readme = "README.md"
+license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "pyshacl>=0.40.2",

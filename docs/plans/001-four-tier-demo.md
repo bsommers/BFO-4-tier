@@ -162,7 +162,6 @@ Claims are limited to what the demo actually does.
 
 | Risk | Mitigation |
 |---|---|
-| Students cannot get the visualizer: the GitHub repo is private and has no license file | Decide before the class; lessons 2-6 work without it. |
 | Visualizer format changes | Pinned commit; conformance test when bumping it. |
 | Upper-ontology modelling disputes | Each correction states its reason; present it as a choice. |
 | `check` passes because facts are missing | Required-property shapes; exit 2 on unknown references. |

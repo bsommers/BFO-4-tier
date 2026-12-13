@@ -1,6 +1,6 @@
 # Tracing a Release and an Incident Through a Knowledge Graph
 
-An ontology earns its keep when it answers a question that no single tool can. This article asks three of a small software delivery graph, built on the [4-tier structure](a-4-tier-ontology-for-software-delivery.md), and then asks two it cannot answer. The graph is a companion example and is not part of this repository; its data is invented. The results shown are what the queries returned on it.
+An ontology earns its keep when it answers a question that no single tool can. This article asks three of a small software delivery graph, built on the [4-tier structure](a-4-tier-ontology-for-software-delivery.md), and then asks two it cannot answer. The graph is a companion example, [built in the ontology graph visualizer](https://github.com/bsommers/ontology-graph-visualizer/blob/7dbc082/src/ingest/saasDevOpsStack.ts) rather than in this repository; its data is invented. The results shown are what the queries returned on it.
 
 ## 1. What Is Behind the Running Service?
 
