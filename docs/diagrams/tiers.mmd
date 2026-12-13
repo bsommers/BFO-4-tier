@@ -1,0 +1,16 @@
+flowchart BT
+    subgraph T4["Tier 4 · instances"]
+        i["Door_Lock_204"]
+    end
+    subgraph T3["Tier 3 · domain"]
+        s["SmartLock"]
+    end
+    subgraph T2["Tier 2 · middle"]
+        d["IoTDevice"] --> a["Artifact"]
+    end
+    subgraph T1["Tier 1 · upper (BFO)"]
+        m["material entity"]
+    end
+    i -- is a --> s
+    s -- subclass of --> d
+    a -- subclass of --> m

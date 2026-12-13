@@ -1,40 +1,92 @@
+![4-tier ontology: upper, middle, domain, instance](docs/assets/logo.png)
+
 # 4-tier ontology demo
 
-Course material for a class on ontologies: a hotel, smart-building and network-security model in
-four tiers (BFO, middle, domain, instances). The result will be viewable in
-`ontology-graph-visualizer`, a separate repository.
+A small, runnable model of one hotel stay in four tiers: upper (BFO), middle, domain and instances.
+It covers hotel operations, the devices in a room and the network behind them, and it checks four
+safety rules against the facts. It is course material for a class on ontologies.
+
+![The four tiers and the example terms in each](docs/diagrams/tiers.svg)
 
 **Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4 and
-the `o4t check` command exist (plan Tasks 1-3). No events or export yet, and `who_can_open` is not
-on the command line.
+the `o4t check` command exist (plan Tasks 1-3). Events, export and lessons do not exist yet, and
+`who_can_open` is not on the command line.
+
+## Features
+
+- A four-tier model in Turtle, with tests that no file refers to a higher tier.
+- A loader that rejects a bad file whole: syntax errors, undescribed terms, times without a timezone.
+- Four SHACL rules covering room status, mobile keys, network isolation and data purge.
+- A SPARQL query for who may open a room at a given time.
+- Guest records merged on a shared loyalty number, never on a name.
+
+## Quickstart
+
+Needs Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Run from a checkout of this repository.
+
+```bash
+uv sync
+uv run o4t check --at 2026-11-25T12:00:00Z   # during the stay: prints "no findings"
+uv run o4t check --at 2026-11-28T00:00:00Z   # after it: the key is still active
+scripts/verify.sh                            # lint and tests
+```
+
+The second check prints:
+
+```text
+R2 data:MobileKey_441: active, but no reservation covers this time
+```
+
+![Terminal: the stale key finding after the stay](docs/assets/examples/stale-key.svg)
+
+## Command reference
+
+| Command | Meaning |
+|---|---|
+| `o4t check --at TIME` | Check rules R1-R4 at `TIME` (ISO 8601 with a timezone) |
+| `o4t check --at TIME --data DIR` | Check the `*.ttl` instance files in `DIR` instead of `data/` |
+| `o4t --help`, `o4t check --help` | Usage |
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Checked, no findings |
+| `1` | Checked, rule violations |
+| `2` | The check could not be made |
+
+## Documentation
+
+| Read | For |
+|---|---|
+| [Documentation hub](docs/README.md) | index and reading order |
+| [User manual](docs/usermanual/README.md) | step-by-step chapters |
+| [Purpose](docs/purpose.md) | why this exists, and what it does not protect against |
+| [Architecture](docs/architecture.md) | how the parts fit |
+| [Running](docs/running.md) | installation, commands, exit codes |
+| [How-to](docs/how-to.md) | recipes and troubleshooting |
+| [Ontology model](docs/ontology-model.md) | the tiers, classes and relationships |
+| [Rules](docs/rules.md) | R1-R4 in detail |
+| [Identity and access](docs/identity-and-access.md) | record merging and `who_can_open` |
+| [Diagrams](docs/diagrams/README.md) | visual catalog |
+
+Articles: [What is a 4-tier ontology?](articles/what-is-a-4-tier-ontology.md) and
+[Why you need a 4-tier ontology](articles/why-you-need-4-tier-ontology.md).
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `spec/` | original notes and build specification |
-| `articles/` | [Why you need a 4-tier ontology](articles/why-you-need-4-tier-ontology.md) |
-| `docs/plans/` | [plan, contracts and course outline](docs/plans/001-four-tier-demo.md) |
-| `docs/class/` | lessons (empty for now) |
 | `ontology/` | tiers 1-3 in Turtle |
 | `data/` | tier 4 instances: hotel, smart building, network |
-| `queries/` | SPARQL queries |
 | `shapes/` | rules R1-R4 as SHACL shapes |
-| `events/`, `schemas/` | event files and export schema (empty for now) |
+| `queries/` | SPARQL queries |
 | `src/ontology4tier/` | Python package |
 | `tests/` | suites by tier |
+| `scripts/` | verification runner; `make_brand.py` regenerates the logo and icons |
+| `assets/`, `docs/assets/` | logo and icons |
+| `docs/` | documentation; [plan](docs/plans/001-four-tier-demo.md) |
+| `articles/` | articles |
+| `spec/` | original notes and build specification |
+| `events/`, `schemas/`, `docs/class/` | placeholders for later tasks |
 | `output/` | generated files, not tracked |
 
-## Quickstart
-
-Needs [uv](https://docs.astral.sh/uv/).
-
-```bash
-scripts/verify.sh --quick   # lint, smoke, unit
-scripts/verify.sh           # everything
-uv run o4t check --at 2026-11-25T12:00:00Z   # check the rules during the stay
-```
-
-`o4t check` exits `0` when the data was checked and is clean, `1` on rule violations and `2` when the
-check could not be made (bad input, a time without a timezone, a reference to something undescribed).
-`--data DIR` checks another directory of instance files against the same ontology.
+All people, rooms and numbers in the data are invented. The repository has no license file yet.

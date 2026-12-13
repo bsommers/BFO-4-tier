@@ -1,0 +1,15 @@
+flowchart LR
+    onto["ontology/*.ttl<br/>tiers 1-3"] --> load["loader.load"]
+    data["data/*.ttl<br/>tier 4"] --> load
+    load --> graph1[("graph in memory")]
+    subgraph checking["checking"]
+        identity["identity.merge_guests"] --> check["rules.check"]
+        shapes["shapes/hotel.shacl.ttl"] --> check
+        check --> cli["o4t check"]
+    end
+    subgraph querying["querying"]
+        q["queries/who_can_open.rq"] --> who["access.who_can_open"]
+        who --> py["Python callers"]
+    end
+    graph1 --> check
+    graph1 --> who

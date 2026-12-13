@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as User
+    participant C as cli
+    participant L as loader
+    participant R as rules
+    participant I as identity
+    participant S as pyshacl
+    U->>C: o4t check --at T
+    C->>L: load(ontology + data)
+    alt bad file or unknown term
+        L-->>C: LoadError
+        C-->>U: error, exit 2
+    else loaded
+        L-->>C: graph
+        C->>R: check(graph, T)
+        R->>I: merge_guests(graph)
+        I-->>R: new graph
+        R->>S: validate(facts + time, shapes)
+        S-->>R: report
+        R-->>C: sorted findings
+        C-->>U: exit 0 (clean) or 1 (findings)
+    end

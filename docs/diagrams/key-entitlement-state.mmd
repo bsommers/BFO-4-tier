@@ -1,0 +1,8 @@
+stateDiagram-v2
+    state "Not entitled: not checked in or before start" as Before
+    state "Entitled: key may be active" as In
+    state "Not entitled: checked out or past end" as After
+    [*] --> Before
+    Before --> In : checked in and start reached
+    In --> After : check-out or end reached
+    After --> [*]

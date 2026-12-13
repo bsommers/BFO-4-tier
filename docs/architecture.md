@@ -1,0 +1,54 @@
+# Architecture
+
+[← Documentation](README.md)
+
+## Layers
+
+![Components and data flow](diagrams/components.svg)
+
+| Part | File | Role |
+|---|---|---|
+| Model, tiers 1-3 | `ontology/*.ttl` | classes and properties |
+| Instances, tier 4 | `data/*.ttl` | the things that exist |
+| Loader | `src/ontology4tier/loader.py` | merge files into one graph, or fail |
+| Identity | `src/ontology4tier/identity.py` | merge guest records |
+| Rules | `src/ontology4tier/rules.py`, `shapes/hotel.shacl.ttl` | findings at a time |
+| Access | `src/ontology4tier/access.py`, `queries/who_can_open.rq` | grants at a time |
+| Command line | `src/ontology4tier/cli.py` | `o4t check` |
+
+Runtime dependencies are `rdflib` and `pyshacl`.
+
+## Check sequence
+
+![Sequence of o4t check](diagrams/check-sequence.svg)
+
+1. `cli.py` parses `--at` and requires a timezone.
+2. It loads every file in `ontology/` and every `*.ttl` directly inside the data directory.
+3. `loader.py` parses each file, rejects untrustworthy literals, merges the graphs, then rejects
+   any term in the project or BFO namespaces that no file describes.
+4. `rules.check` refuses a graph with no rooms, merges guest records into a new graph, and adds the
+   checked time as one triple, `<urn:o4t:check> <urn:o4t:at> TIME`, for the SPARQL constraints.
+5. `pyshacl` validates with inference off. Results become sorted `Finding(rule, focus, message)`.
+6. A report that disagrees with its own verdict raises an error rather than passing.
+
+## State and storage
+
+There is no database and nothing is written. Graphs live in memory for one run. `merge_guests` and
+`check` work on new graphs and leave their input unchanged. There are no storage layers and no
+networking.
+
+## Design decisions
+
+| Decision | Reason |
+|---|---|
+| Inference off | Types must be stated, so a rule never passes on an inferred fact. Shapes require them. |
+| Shapes target properties as well as classes | An untyped record is still checked. |
+| Every unexpected error exits `2` | Python's own traceback status, `1`, would read as "violations". |
+| Half-open intervals `[start, end)` | Adjacent stays never overlap. |
+| Turtle written by hand | Students read the model directly. |
+
+## Limitation: source checkout only
+
+`cli.py`, `rules.py` and `access.py` find `ontology/`, `shapes/`, `queries/` and `data/` relative to
+the source tree. Use the editable install that `uv sync` makes; an installed wheel would not carry
+those files.

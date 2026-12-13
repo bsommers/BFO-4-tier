@@ -1,0 +1,30 @@
+FOUR TIERS  (each is defined using the ones above it)
+
+  +--------------------------------------------------------------------------+
+  | TIER 1  upper     ontology/tier1-bfo.ttl                                 |
+  |         entity - continuant | occurrent - role - process                 |
+  +------------------------------------^-------------------------------------+
+  | TIER 2  middle    ontology/tier2-middle.ttl                              |
+  |         person - facility - artifact - information content entity        |
+  +------------------^------------------------------------^------------------+
+  | TIER 3  domain   |                                    |                  |
+  |   tier3-hospitality.ttl       <-----------   tier3-iot-security.ttl      |
+  |   room, reservation, check-in                lock, mobile key, VLAN      |
+  +------------------^------------------------------------^------------------+
+  | TIER 4  instance  data/hotel-ops.ttl, smart-building.ttl,                |
+  |                   security-network.ttl                                   |
+  +--------------------------------------------------------------------------+
+
+CHECK FLOW
+
+  ontology/*.ttl --+
+                   +--> loader.load --> graph --> rules.check --> findings
+  data/*.ttl ------+        |                       ^    ^           |
+                            v                       |    |           v
+                     LoadError (exit 2)    merge_guests  shapes   exit 0 / 1
+
+QUERY FLOW
+
+  graph --> [merge_guests] --> access.who_can_open(room, at) --> Grant list
+                                  ^
+                                  queries/who_can_open.rq

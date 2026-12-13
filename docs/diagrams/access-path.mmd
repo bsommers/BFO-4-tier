@@ -1,0 +1,9 @@
+flowchart LR
+    room["Room_204"]
+    lock["Door_Lock_204"] -- installedOnRoom --> room
+    key["MobileKey_441"] -- unlocksDevice --> lock
+    key -- forReservation --> res["res_8841"]
+    key -- issuedTo --> guest["guest record"]
+    res -- forGuest --> guest
+    res -- reservesRoom --> room
+    checkin["CheckIn_8841"] -- executesReservation --> res
