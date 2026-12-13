@@ -3,6 +3,12 @@
 This project follows [Keep a Changelog](https://keepachangelog.com/) and
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- GitHub Pages site in `docs/` with an in-page Markdown viewer.
+
 ## [0.1.0] - 2026-12-12
 
 First release: plan Tasks 1-3 of [Plan 001](docs/plans/001-four-tier-demo.md).

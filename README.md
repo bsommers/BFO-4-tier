@@ -6,6 +6,8 @@ A small, runnable model of one hotel stay in four tiers: upper (BFO), middle, do
 It covers hotel operations, the devices in a room and the network behind them, and it checks four
 safety rules against the facts. It is course material for a class on ontologies.
 
+Browse it as a site: <https://bsommers.github.io/BFO-4-tier/>
+
 ![The four tiers and the example terms in each](docs/diagrams/tiers.svg)
 
 **Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4 and

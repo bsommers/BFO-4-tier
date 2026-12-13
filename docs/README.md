@@ -2,6 +2,11 @@
 
 [← Back to Project README](../README.md)
 
+Browse it as a site: <https://bsommers.github.io/BFO-4-tier/>
+
+The site is `docs/index.html`, written by `scripts/make_pages.py`. The Markdown viewer is built from
+`site-src/`: run `npm ci && npm run build && npm run smoke` there.
+
 ## Reading order
 
 1. [Purpose](purpose.md)

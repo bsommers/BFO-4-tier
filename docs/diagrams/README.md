@@ -15,7 +15,7 @@
 The draw.io file is maintained by hand, separately from the Mermaid sources.
 
 Each SVG has a PNG beside it. Terminal captures of the how-to recipes are in
-[assets/examples](../assets/examples/). To re-render everything, with Inkscape and
+`docs/assets/examples/`. To re-render everything, with Inkscape and
 [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli):
 
 ```bash
