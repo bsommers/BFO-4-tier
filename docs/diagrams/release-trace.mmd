@@ -1,0 +1,9 @@
+flowchart LR
+    repo["repository"] -->|triggers| run["pipeline run"]
+    run -->|generates| img["image v2.4.1"]
+    canary["canary rollout"] -->|deploys| img
+    canary -->|updates| svc["agent orchestrator"]
+    sbom["SBOM"] -->|inventories| img
+    sig["signature"] -->|attests| img
+    scan["image scan"] -->|scans| img
+    scan -->|emits| cve["CVE, mitigated"]

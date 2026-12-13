@@ -32,6 +32,8 @@ CATALOG = [
 ]
 GALLERY = [
     ("diagrams/tiers.svg", "One door lock, followed up the four tiers"),
+    ("diagrams/software-tiers.svg", "Software delivery: an image and a build, up the tiers"),
+    ("diagrams/release-trace.svg", "Software delivery: from repository to running service"),
     ("diagrams/components.svg", "Components and data flow"),
     ("diagrams/access-path.svg", "The facts behind who can open Room 204"),
     ("diagrams/check-sequence.svg", "What o4t check does"),
@@ -42,6 +44,12 @@ GALLERY = [
     ("assets/examples/check-out.svg", "R2 and R4 after check-out"),
     ("assets/examples/isolation.svg", "R3: a lost isolation claim"),
     ("assets/examples/bad-input.svg", "Bad input exits 2"),
+]
+ARTICLES = [
+    ("what-is-a-4-tier-ontology.md", "What is a 4-tier ontology?"),
+    ("why-you-need-4-tier-ontology.md", "Why you need a 4-tier ontology"),
+    ("a-4-tier-ontology-for-software-delivery.md", "A 4-tier ontology for software delivery"),
+    ("tracing-a-release-through-a-knowledge-graph.md", "Tracing a release through a knowledge graph"),
 ]
 HUB = [
     ("usermanual/README.md", "User manual"),
@@ -55,6 +63,14 @@ HUB = [
     ("diagrams/README.md", "Diagrams"),
     ("plans/001-four-tier-demo.md", "Plan 001"),
 ]
+
+
+def article_copies():
+    """The articles as the site serves them: docs/articles/, with links into docs/ rewritten."""
+    return {
+        source.name: source.read_text(encoding="utf-8").replace("](../docs/", "](../")
+        for source in sorted((ROOT / "articles").glob("*.md"))
+    }
 
 
 def version():
@@ -90,6 +106,11 @@ def page():
         f'<a href="{doc}" download>raw</a></div>'
         for doc, name in HUB
     )
+    articles = "".join(
+        f'<div class="card"><button type="button" data-md="articles/{doc}">{escape(name)}</button>'
+        f'<a href="articles/{doc}" download>raw</a></div>'
+        for doc, name in ARTICLES
+    )
     title = "4-tier ontology demo"
     pitch = (
         "One hotel stay modelled in four tiers, from a BFO upper ontology to live records, "
@@ -124,6 +145,7 @@ def page():
 </ul>
 <nav><a href="https://github.com/{REPO}">GitHub repository</a>
 <button type="button" data-md="usermanual/README.md">User manual</button>
+<a href="#articles">Articles</a>
 <a href="#docs">Documentation</a></nav>
 </header>
 
@@ -136,6 +158,8 @@ def page():
 <p id="none" hidden>Nothing matches.</p></section>
 
 <section><h2>Diagrams and examples</h2><p>Select one to enlarge it.</p><div class="gallery">{gallery}</div></section>
+
+<section id="articles"><h2>Articles</h2><div class="grid hub">{articles}</div></section>
 
 <section id="docs"><h2>Documentation</h2><div class="grid hub">{hub}</div></section>
 
@@ -159,3 +183,9 @@ def page():
 
 if __name__ == "__main__":
     (ROOT / "docs" / "index.html").write_text(page(), encoding="utf-8")
+    copies = ROOT / "docs" / "articles"
+    copies.mkdir(exist_ok=True)
+    for old in copies.glob("*.md"):
+        old.unlink()
+    for name, text in article_copies().items():
+        (copies / name).write_text(text, encoding="utf-8")

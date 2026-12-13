@@ -8,7 +8,7 @@ safety rules against the facts. It is course material for a class on ontologies.
 
 Browse it as a site: <https://bsommers.github.io/BFO-4-tier/>
 
-![The four tiers and the example terms in each](docs/diagrams/tiers.svg)
+<img src="docs/diagrams/tiers.svg" alt="One door lock followed up the four tiers" width="640">
 
 **Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4 and
 the `o4t check` command exist (plan Tasks 1-3). Events, export and lessons do not exist yet, and
@@ -70,8 +70,14 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 | [Identity and access](docs/identity-and-access.md) | record merging and `who_can_open` |
 | [Diagrams](docs/diagrams/README.md) | visual catalog |
 
-Articles: [What is a 4-tier ontology?](articles/what-is-a-4-tier-ontology.md) and
-[Why you need a 4-tier ontology](articles/why-you-need-4-tier-ontology.md).
+## Articles
+
+| Article | About |
+|---|---|
+| [What is a 4-tier ontology?](articles/what-is-a-4-tier-ontology.md) | the structure, using the hotel model |
+| [Why you need a 4-tier ontology](articles/why-you-need-4-tier-ontology.md) | the case across IT, development and security |
+| [A 4-tier ontology for software delivery](articles/a-4-tier-ontology-for-software-delivery.md) | a companion model: cloud, CI/CD, security, operations |
+| [Tracing a release through a knowledge graph](articles/tracing-a-release-through-a-knowledge-graph.md) | what that graph can answer, and what it cannot |
 
 ## Layout
 

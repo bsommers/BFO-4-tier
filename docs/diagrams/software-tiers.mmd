@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph T4["4 · instance"]
+        i1["agent-orch:v2.4.1"]
+        i2["ci-run-942"]
+    end
+    subgraph T3["3 · domain"]
+        c1["ContainerImage"]
+        c2["PipelineRun"]
+    end
+    subgraph T2["2 · middle"]
+        m1["release version → information content"]
+        m2["PROV Activity"]
+    end
+    subgraph T1["1 · upper (BFO)"]
+        u1["generically dependent continuant"]
+        u2["process"]
+    end
+    i1 --> c1 --> m1 --> u1
+    i2 --> c2 --> m2 --> u2

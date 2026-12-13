@@ -8,6 +8,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
 ### Added
 
 - GitHub Pages site in `docs/` with an in-page Markdown viewer.
+- Two articles on a four-tier ontology for software delivery, with two diagrams.
+- Articles are readable on the site.
+
+### Changed
+
+- The tiers diagram runs left to right and takes less room in the README.
 
 ## [0.1.0] - 2026-12-12
 
