@@ -1,0 +1,289 @@
+# Rules R1-R4 as SHACL shapes. Shapes are constraints, not classes.
+# A shape's name starts with its rule. A missing fact must be a finding, never a silent pass,
+# so each rule also requires the facts it reads.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix hosp: <https://example.org/o4t/hosp#> .
+@prefix iot: <https://example.org/o4t/iot#> .
+@prefix rules: <https://example.org/o4t/rules#> .
+
+rules:prefixes a owl:Ontology ;
+    sh:declare
+        [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ],
+        [ sh:prefix "mid" ; sh:namespace "https://example.org/o4t/mid#"^^xsd:anyURI ],
+        [ sh:prefix "hosp" ; sh:namespace "https://example.org/o4t/hosp#"^^xsd:anyURI ],
+        [ sh:prefix "iot" ; sh:namespace "https://example.org/o4t/iot#"^^xsd:anyURI ] .
+
+# R1: a room has exactly one of the four statuses.
+
+rules:R1-room-type a sh:NodeShape ;
+    sh:targetSubjectsOf hosp:status ;
+    sh:class hosp:Room ;
+    sh:message "has a status but is not typed as a room" .
+
+rules:R1-room a sh:NodeShape ;
+    sh:targetClass hosp:Room ;
+    sh:targetSubjectsOf hosp:status ;
+    sh:property rules:R1-room-status .
+rules:R1-room-status a sh:PropertyShape ;
+    sh:path hosp:status ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "Available" "Occupied" "Dirty" "OutOfOrder" ) ;
+    sh:message "a room needs exactly one status: Available, Occupied, Dirty or OutOfOrder" .
+
+# R2: the facts a key's entitlement rests on.
+
+rules:R2-key-type a sh:NodeShape ;
+    sh:targetSubjectsOf iot:isActive ;
+    sh:targetSubjectsOf iot:unlocksDevice ;
+    sh:targetSubjectsOf iot:forReservation ;
+    sh:targetSubjectsOf iot:issuedTo ;
+    sh:class iot:MobileKey ;
+    sh:message "is used as a mobile key but is not typed as one" .
+
+rules:R2-key a sh:NodeShape ;
+    sh:targetClass iot:MobileKey ;
+    sh:targetSubjectsOf iot:isActive ;
+    sh:targetSubjectsOf iot:unlocksDevice ;
+    sh:targetSubjectsOf iot:forReservation ;
+    sh:targetSubjectsOf iot:issuedTo ;
+    sh:property rules:R2-key-active .
+rules:R2-key-active a sh:PropertyShape ;
+    sh:path iot:isActive ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+    sh:message "a key needs exactly one isActive, true or false" .
+
+rules:R2-lock-type a sh:NodeShape ;
+    sh:targetSubjectsOf iot:installedOnRoom ;
+    sh:targetObjectsOf iot:unlocksDevice ;
+    sh:class iot:SmartLock ;
+    sh:message "is used as a lock but is not typed as one" .
+
+rules:R2-lock a sh:NodeShape ;
+    sh:targetClass iot:SmartLock ;
+    sh:targetSubjectsOf iot:installedOnRoom ;
+    sh:targetObjectsOf iot:unlocksDevice ;
+    sh:property rules:R2-lock-room .
+rules:R2-lock-room a sh:PropertyShape ;
+    sh:path iot:installedOnRoom ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class hosp:Room ;
+    sh:message "a lock needs exactly one room" .
+
+rules:R2-reservation-type a sh:NodeShape ;
+    sh:targetSubjectsOf hosp:reservesRoom ;
+    sh:targetObjectsOf iot:forReservation ;
+    sh:targetObjectsOf hosp:executesReservation ;
+    sh:targetObjectsOf hosp:settlesReservation ;
+    sh:class hosp:Reservation ;
+    sh:message "is used as a reservation but is not typed as one" .
+
+rules:R2-reservation a sh:NodeShape ;
+    sh:targetClass hosp:Reservation ;
+    sh:targetSubjectsOf hosp:reservesRoom ;
+    sh:targetObjectsOf iot:forReservation ;
+    sh:targetObjectsOf hosp:executesReservation ;
+    sh:targetObjectsOf hosp:settlesReservation ;
+    sh:property rules:R2-reservation-guest, rules:R2-reservation-room, rules:R2-reservation-start, rules:R2-reservation-end .
+rules:R2-reservation-guest a sh:PropertyShape ;
+    sh:path hosp:forGuest ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class mid:Person ;
+    sh:message "a reservation needs exactly one guest, a person" .
+rules:R2-reservation-room a sh:PropertyShape ;
+    sh:path hosp:reservesRoom ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class hosp:Room ;
+    sh:message "a reservation needs exactly one room" .
+rules:R2-reservation-start a sh:PropertyShape ;
+    sh:path hosp:startsAt ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    sh:message "a reservation needs exactly one start time" .
+rules:R2-reservation-end a sh:PropertyShape ;
+    sh:path hosp:endsAt ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    sh:message "a reservation needs exactly one end time" .
+
+rules:R2-checkintype a sh:NodeShape ;
+    sh:targetSubjectsOf hosp:executesReservation ;
+    sh:class hosp:CheckInEvent ;
+    sh:message "records a check-in but is not typed as one" .
+
+rules:R2-checkin a sh:NodeShape ;
+    sh:targetClass hosp:CheckInEvent ;
+    sh:targetSubjectsOf hosp:executesReservation ;
+    sh:property rules:R2-checkin-reservation, rules:R2-checkin-time .
+rules:R2-checkin-reservation a sh:PropertyShape ;
+    sh:path hosp:executesReservation ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class hosp:Reservation ;
+    sh:message "a check-in needs exactly one reservation" .
+rules:R2-checkin-time a sh:PropertyShape ;
+    sh:path mid:occurredAt ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    sh:message "a check-in needs exactly one time" .
+
+rules:R2-checkouttype a sh:NodeShape ;
+    sh:targetSubjectsOf hosp:settlesReservation ;
+    sh:class hosp:CheckOutEvent ;
+    sh:message "records a check-out but is not typed as one" .
+
+rules:R2-checkout a sh:NodeShape ;
+    sh:targetClass hosp:CheckOutEvent ;
+    sh:targetSubjectsOf hosp:settlesReservation ;
+    sh:property rules:R2-checkout-reservation, rules:R2-checkout-time .
+rules:R2-checkout-reservation a sh:PropertyShape ;
+    sh:path hosp:settlesReservation ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class hosp:Reservation ;
+    sh:message "a check-out needs exactly one reservation" .
+rules:R2-checkout-time a sh:PropertyShape ;
+    sh:path mid:occurredAt ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    sh:message "a check-out needs exactly one time" .
+
+# R2: a key active at the checked time must be entitled then. Intervals are [start, end).
+
+rules:R2-active a sh:NodeShape ;
+    sh:targetClass iot:MobileKey ;
+    sh:targetSubjectsOf iot:isActive ;
+    sh:targetSubjectsOf iot:unlocksDevice ;
+    sh:targetSubjectsOf iot:forReservation ;
+    sh:targetSubjectsOf iot:issuedTo ;
+    sh:sparql rules:R2-active-period, rules:R2-active-checkedin, rules:R2-active-checkedout, rules:R2-active-guest, rules:R2-active-nolock, rules:R2-active-room .
+rules:R2-active-period sh:prefixes rules:prefixes ;
+    sh:message "active, but no reservation covers this time" ;
+    sh:select """
+        SELECT $this WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            FILTER NOT EXISTS {
+                <urn:o4t:check> <urn:o4t:at> ?at .
+                $this iot:forReservation ?r .
+                ?r hosp:startsAt ?start ; hosp:endsAt ?end .
+                FILTER (?start <= ?at && ?at < ?end)
+            }
+        }""" .
+rules:R2-active-checkedin sh:prefixes rules:prefixes ;
+    sh:message "active, but the guest has not checked in" ;
+    sh:select """
+        SELECT $this WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            FILTER NOT EXISTS {
+                <urn:o4t:check> <urn:o4t:at> ?at .
+                $this iot:forReservation ?r .
+                ?in a hosp:CheckInEvent ; hosp:executesReservation ?r ; mid:occurredAt ?time .
+                FILTER (?time <= ?at)
+            }
+        }""" .
+rules:R2-active-checkedout sh:prefixes rules:prefixes ;
+    sh:message "active, but the guest has checked out" ;
+    sh:select """
+        SELECT $this WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            <urn:o4t:check> <urn:o4t:at> ?at .
+            $this iot:forReservation ?r .
+            ?out hosp:settlesReservation ?r .
+            OPTIONAL { ?out mid:occurredAt ?time }
+            FILTER (!BOUND(?time) || ?time <= ?at)
+        }""" .
+rules:R2-active-guest sh:prefixes rules:prefixes ;
+    sh:message "active, but issued to someone other than the reservation's guest" ;
+    sh:select """
+        SELECT $this WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            FILTER NOT EXISTS {
+                $this iot:issuedTo ?guest ; iot:forReservation ?r .
+                ?r hosp:forGuest ?guest .
+            }
+        }""" .
+rules:R2-active-nolock sh:prefixes rules:prefixes ;
+    sh:message "active, but it names no lock" ;
+    sh:select """
+        SELECT $this WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            FILTER NOT EXISTS { $this iot:unlocksDevice ?lock }
+        }""" .
+rules:R2-active-room sh:prefixes rules:prefixes ;
+    sh:message "active, but {?lock} is not on the reserved room" ;
+    sh:select """
+        SELECT $this ?lock WHERE {
+            $this iot:isActive ?active .
+            FILTER (STR(?active) != "false")
+            $this iot:unlocksDevice ?lock .
+            FILTER NOT EXISTS {
+                $this iot:forReservation ?r .
+                ?r hosp:reservesRoom ?room .
+                ?lock iot:installedOnRoom ?room .
+            }
+        }""" .
+
+# R3: a guest VLAN is isolated from every restricted VLAN and has no route to one.
+
+# An unclassified VLAN would be outside the rule, so every VLAN says which it is.
+rules:R3-classified a sh:NodeShape ;
+    sh:targetClass iot:VLAN ;
+    sh:targetSubjectsOf iot:routesTo ;
+    sh:targetObjectsOf iot:routesTo ;
+    sh:targetSubjectsOf iot:isolatedFrom ;
+    sh:targetObjectsOf iot:isolatedFrom ;
+    sh:targetObjectsOf iot:assignedToVLAN ;
+    sh:or ( [ sh:class iot:GuestVLAN ] [ sh:class iot:RestrictedVLAN ] ) ;
+    sh:message "a VLAN must be typed as a guest VLAN or a restricted VLAN" .
+
+rules:R3-assigned a sh:NodeShape ;
+    sh:targetObjectsOf iot:assignedToVLAN ;
+    sh:class iot:GuestVLAN ;
+    sh:message "a person is assigned to it but it is not a guest VLAN" .
+
+rules:R3-guest a sh:NodeShape ;
+    sh:targetClass iot:GuestVLAN ;
+    sh:sparql rules:R3-guest-isolated, rules:R3-guest-route .
+rules:R3-guest-isolated sh:prefixes rules:prefixes ;
+    sh:message "not declared isolated from {?other}" ;
+    sh:select """
+        SELECT $this ?other WHERE {
+            ?other a/rdfs:subClassOf* iot:RestrictedVLAN .
+            FILTER NOT EXISTS { $this iot:isolatedFrom ?other }
+        }""" .
+rules:R3-guest-route sh:prefixes rules:prefixes ;
+    sh:message "has a route to {?other}" ;
+    sh:select """
+        SELECT $this ?other WHERE {
+            $this iot:routesTo+ ?other .
+            ?other a/rdfs:subClassOf* iot:RestrictedVLAN .
+        }""" .
+
+# R4: after check-out, no temporary payment token or ID scan remains.
+
+rules:R4-type a sh:NodeShape ;
+    sh:targetSubjectsOf hosp:holdsDataFor ;
+    sh:or ( [ sh:class hosp:TemporaryPaymentToken ] [ sh:class hosp:IDVerificationScan ] ) ;
+    sh:message "holds data for a reservation but is neither a payment token nor an ID scan" .
+
+rules:R4-held a sh:NodeShape ;
+    sh:targetClass hosp:TemporaryPaymentToken ;
+    sh:targetClass hosp:IDVerificationScan ;
+    sh:targetSubjectsOf hosp:holdsDataFor ;
+    sh:property rules:R4-held-reservation .
+rules:R4-held-reservation a sh:PropertyShape ;
+    sh:path hosp:holdsDataFor ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:class hosp:Reservation ;
+    sh:message "temporary data needs exactly one reservation" .
+
+rules:R4-purge a sh:NodeShape ;
+    sh:targetClass hosp:TemporaryPaymentToken ;
+    sh:targetClass hosp:IDVerificationScan ;
+    sh:targetSubjectsOf hosp:holdsDataFor ;
+    sh:sparql rules:R4-purge-kept .
+rules:R4-purge-kept sh:prefixes rules:prefixes ;
+    sh:message "still held after check-out" ;
+    sh:select """
+        SELECT $this WHERE {
+            <urn:o4t:check> <urn:o4t:at> ?at .
+            $this hosp:holdsDataFor ?r .
+            ?out hosp:settlesReservation ?r .
+            OPTIONAL { ?out mid:occurredAt ?time }
+            FILTER (!BOUND(?time) || ?time <= ?at)
+        }""" .

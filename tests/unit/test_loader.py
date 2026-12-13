@@ -42,3 +42,19 @@ def test_time_without_timezone_is_rejected(tmp_path, value):
     with pytest.raises(LoadError) as error:
         load([path])
     assert "bad.ttl" in str(error.value)
+
+
+@pytest.mark.parametrize(
+    "literal",
+    ['"yes"^^xsd:boolean', '"ten"^^xsd:integer', '"2026-13-99T00:00:00Z"^^xsd:dateTime'],
+    ids=["boolean", "integer", "date"],
+)
+def test_malformed_literal_is_rejected(tmp_path, literal):
+    path = tmp_path / "bad.ttl"
+    path.write_text(
+        f"@prefix xsd: <http://www.w3.org/2001/XMLSchema#> . <urn:x:a> <urn:x:p> {literal} .",
+        encoding="utf-8",
+    )
+    with pytest.raises(LoadError) as error:
+        load([path])
+    assert "bad.ttl" in str(error.value)

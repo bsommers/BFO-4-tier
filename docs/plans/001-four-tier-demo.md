@@ -67,7 +67,7 @@ Classes follow the visualizer sample. These points change, and each is a class e
 - `load(paths) -> rdflib.Graph`; raises `LoadError(file, reason)`, never returns part of a graph.
 - `check(graph, at: datetime) -> list[Finding(rule, focus, message)]`, sorted. Rules live in
   `shapes/hotel.shacl.ttl`:
-  - R1: a room has exactly one status (so never both `Occupied` and `OutOfOrder`).
+  - R1: a room has exactly one status, one of `Available`, `Occupied`, `Dirty`, `OutOfOrder` (so never both `Occupied` and `OutOfOrder`).
   - R2: a key active at `at` needs a reservation covering `at`, a completed check-in, no
     check-out yet, the same guest, and a lock on the reserved room.
   - R3: a guest VLAN is isolated from every restricted VLAN and has no `routesTo` path to one.
