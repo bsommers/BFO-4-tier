@@ -1,0 +1,58 @@
+# Tier 2: a local middle tier, modelled on the Common Core Ontologies but not importing them.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix mid: <https://example.org/o4t/mid#> .
+
+<https://example.org/o4t/tier2-middle> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier1-bfo> .
+
+mid:Person a owl:Class ;
+    rdfs:label "person" ;
+    rdfs:subClassOf obo:BFO_0000040 .
+mid:Organization a owl:Class ;
+    rdfs:label "organization" ;
+    rdfs:subClassOf obo:BFO_0000040 .
+mid:Facility a owl:Class ;
+    rdfs:label "facility" ;
+    rdfs:subClassOf obo:BFO_0000040 .
+mid:Artifact a owl:Class ;
+    rdfs:label "artifact" ;
+    rdfs:subClassOf obo:BFO_0000040 .
+mid:NetworkNode a owl:Class ;
+    rdfs:label "network node" ;
+    rdfs:subClassOf mid:Artifact .
+mid:IoTDevice a owl:Class ;
+    rdfs:label "IoT device" ;
+    rdfs:subClassOf mid:Artifact .
+mid:InformationContentEntity a owl:Class ;
+    rdfs:label "information content entity" ;
+    rdfs:subClassOf obo:BFO_0000031 .
+mid:AuthenticationToken a owl:Class ;
+    rdfs:label "authentication token" ;
+    rdfs:subClassOf mid:InformationContentEntity .
+mid:AuditLog a owl:Class ;
+    rdfs:label "audit log" ;
+    rdfs:subClassOf mid:InformationContentEntity .
+mid:AccessControlPolicy a owl:Class ;
+    rdfs:label "access control policy" ;
+    rdfs:subClassOf mid:InformationContentEntity .
+mid:DataRetentionRule a owl:Class ;
+    rdfs:label "data retention rule" ;
+    rdfs:subClassOf mid:InformationContentEntity .
+mid:bearerOf a owl:ObjectProperty ;
+    rdfs:label "bearerOf" ;
+    rdfs:domain obo:BFO_0000004 ;
+    rdfs:range obo:BFO_0000020 .
+mid:records a owl:ObjectProperty ;
+    rdfs:label "records" ;
+    rdfs:domain mid:AuditLog ;
+    rdfs:range obo:BFO_0000015 .
+mid:references a owl:ObjectProperty ;
+    rdfs:label "references" ;
+    rdfs:domain mid:InformationContentEntity .
+mid:occurredAt a owl:DatatypeProperty ;
+    rdfs:label "occurredAt" ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range xsd:dateTime .

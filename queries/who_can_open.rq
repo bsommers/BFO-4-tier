@@ -1,0 +1,38 @@
+# Who may open ?room at time ?at. Intervals are half-open: the start counts, the end does not.
+PREFIX hosp: <https://example.org/o4t/hosp#>
+PREFIX iot: <https://example.org/o4t/iot#>
+PREFIX mid: <https://example.org/o4t/mid#>
+
+SELECT DISTINCT ?guest ?key ?lock
+WHERE {
+    # The lock on this room, a live key for it, and the reservation behind the key.
+    ?lock a iot:SmartLock ;
+        iot:installedOnRoom ?room .
+    ?key a iot:MobileKey ;
+        iot:isActive true ;
+        iot:unlocksDevice ?lock ;
+        iot:issuedTo ?guest ;
+        iot:forReservation ?reservation .
+    # Same guest, same room.
+    ?reservation a hosp:Reservation ;
+        hosp:forGuest ?guest ;
+        hosp:reservesRoom ?room ;
+        hosp:startsAt ?startsAt ;
+        hosp:endsAt ?endsAt .
+    FILTER (?startsAt <= ?at && ?at < ?endsAt)
+    # Checked in by now.
+    FILTER EXISTS {
+        ?checkIn a hosp:CheckInEvent ;
+            hosp:executesReservation ?reservation ;
+            mid:occurredAt ?checkedIn .
+        FILTER (?checkedIn <= ?at)
+    }
+    # Not checked out. A check-out with no time counts, so that a gap denies access.
+    FILTER NOT EXISTS {
+        ?checkOut a hosp:CheckOutEvent ;
+            hosp:settlesReservation ?reservation .
+        OPTIONAL { ?checkOut mid:occurredAt ?checkedOut }
+        FILTER (!BOUND(?checkedOut) || ?checkedOut <= ?at)
+    }
+}
+ORDER BY ?guest ?key ?lock

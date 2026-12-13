@@ -1,0 +1,87 @@
+# Tier 3: smart building devices, mobile keys and network segmentation.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix hosp: <https://example.org/o4t/hosp#> .
+@prefix iot: <https://example.org/o4t/iot#> .
+
+<https://example.org/o4t/tier3-iot-security> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier2-middle> ;
+    owl:imports <https://example.org/o4t/tier3-hospitality> .
+
+iot:SmartLock a owl:Class ;
+    rdfs:label "smart lock" ;
+    rdfs:subClassOf mid:IoTDevice .
+iot:HVACController a owl:Class ;
+    rdfs:label "HVAC controller" ;
+    rdfs:subClassOf mid:IoTDevice .
+iot:LightingSystem a owl:Class ;
+    rdfs:label "lighting system" ;
+    rdfs:subClassOf mid:IoTDevice .
+iot:MobileKey a owl:Class ;
+    rdfs:label "mobile key" ;
+    rdfs:subClassOf mid:AuthenticationToken .
+iot:VLAN a owl:Class ;
+    rdfs:label "VLAN" ;
+    rdfs:subClassOf mid:InformationContentEntity ;
+    rdfs:comment "A VLAN is configuration, not hardware." .
+iot:GuestVLAN a owl:Class ;
+    rdfs:label "guest VLAN" ;
+    rdfs:subClassOf iot:VLAN .
+iot:RestrictedVLAN a owl:Class ;
+    rdfs:label "restricted VLAN" ;
+    rdfs:subClassOf iot:VLAN .
+iot:unlocksDevice a owl:ObjectProperty ;
+    rdfs:label "unlocksDevice" ;
+    rdfs:domain iot:MobileKey ;
+    rdfs:range iot:SmartLock .
+iot:forReservation a owl:ObjectProperty ;
+    rdfs:label "forReservation" ;
+    rdfs:domain iot:MobileKey ;
+    rdfs:range hosp:Reservation .
+iot:issuedTo a owl:ObjectProperty ;
+    rdfs:label "issuedTo" ;
+    rdfs:domain iot:MobileKey ;
+    rdfs:range mid:Person .
+iot:installedOnRoom a owl:ObjectProperty ;
+    rdfs:label "installedOnRoom" ;
+    rdfs:domain iot:SmartLock ;
+    rdfs:range hosp:Room .
+iot:controlsRoom a owl:ObjectProperty ;
+    rdfs:label "controlsRoom" ;
+    rdfs:domain mid:IoTDevice ;
+    rdfs:range hosp:Room .
+iot:assignedToVLAN a owl:ObjectProperty ;
+    rdfs:label "assignedToVLAN" ;
+    rdfs:domain mid:Person ;
+    rdfs:range iot:GuestVLAN .
+iot:isolatedFrom a owl:ObjectProperty ;
+    rdfs:label "isolatedFrom" ;
+    rdfs:domain iot:VLAN ;
+    rdfs:range iot:VLAN .
+iot:routesTo a owl:ObjectProperty ;
+    rdfs:label "routesTo" ;
+    rdfs:domain iot:VLAN ;
+    rdfs:range iot:VLAN .
+iot:isActive a owl:DatatypeProperty ;
+    rdfs:label "isActive" ;
+    rdfs:domain iot:MobileKey ;
+    rdfs:range xsd:boolean .
+iot:vlanID a owl:DatatypeProperty ;
+    rdfs:label "vlanID" ;
+    rdfs:domain iot:VLAN ;
+    rdfs:range xsd:integer .
+iot:targetTempCelsius a owl:DatatypeProperty ;
+    rdfs:label "targetTempCelsius" ;
+    rdfs:domain iot:HVACController ;
+    rdfs:range xsd:decimal .
+iot:mode a owl:DatatypeProperty ;
+    rdfs:label "mode" ;
+    rdfs:domain iot:HVACController ;
+    rdfs:range xsd:string .
+iot:activeScene a owl:DatatypeProperty ;
+    rdfs:label "activeScene" ;
+    rdfs:domain iot:LightingSystem ;
+    rdfs:range xsd:string .
