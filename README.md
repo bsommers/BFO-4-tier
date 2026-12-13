@@ -8,6 +8,15 @@ safety rules against the facts. It is course material for a class on ontologies.
 
 Browse it as a site: <https://bsommers.github.io/BFO-4-tier/>
 
+![The software delivery ontology as four stacked tiers in the 3D visualizer](docs/assets/screenshots/software.webp)
+
+| Follow one mobile key up the tiers | The hotel stack |
+|---|---|
+| ![Mobile Key 441 selected, its lineage lit through all four tiers](docs/assets/screenshots/inspect.webp) | ![The hotel stack in the 3D visualizer](docs/assets/screenshots/hotel.webp) |
+
+Views from the companion [Ontology Graph Visualizer](https://github.com/bsommers/ontology-graph-visualizer),
+which carries its own sample data, so its counts differ from this repository's.
+
 <img src="docs/diagrams/tiers.svg" alt="One door lock followed up the four tiers" width="640">
 
 **Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4 and

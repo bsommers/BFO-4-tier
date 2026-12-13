@@ -27,9 +27,15 @@
 </ul>
 <nav><a href="https://github.com/bsommers/BFO-4-tier">GitHub repository</a>
 <button type="button" data-md="usermanual/README.md">User manual</button>
+<a href="#visualizer">3D views</a>
 <a href="#articles">Articles</a>
 <a href="#docs">Documentation</a></nav>
 </header>
+
+<section id="visualizer"><h2>See it in 3D</h2>
+<p>Views from the companion <a href="https://github.com/bsommers/ontology-graph-visualizer">Ontology Graph Visualizer</a>, which draws the tiers
+as stacked plates. It carries its own sample data, so its counts differ from this repository's. Select a view to enlarge it.</p>
+<div class="shots"><figure><button type="button" class="zoom"><img src="assets/screenshots/software.webp" alt="The cloud, CI/CD, security and operations stack from the software delivery articles." width="1920" height="1200"></button><figcaption><strong>Software delivery, four tiers in 3D</strong> The cloud, CI/CD, security and operations stack from the software delivery articles.</figcaption></figure><figure><button type="button" class="zoom"><img src="assets/screenshots/inspect.webp" alt="Selecting Mobile Key #441 lights its lineage from the instance up to the upper ontology." width="1920" height="1200"></button><figcaption><strong>Follow one mobile key up the tiers</strong> Selecting Mobile Key #441 lights its lineage from the instance up to the upper ontology.</figcaption></figure><figure><button type="button" class="zoom"><img src="assets/screenshots/hotel.webp" alt="Hospitality, building devices and network security stacked from BFO down to instances." width="1920" height="1200"></button><figcaption><strong>The hotel stack</strong> Hospitality, building devices and network security stacked from BFO down to instances.</figcaption></figure></div></section>
 
 <section><h2>Quickstart</h2><p>Needs Python 3.12+, uv and a checkout of the repository.</p><div class="cmd"><span>Install</span><code>uv sync</code><button type="button" data-copy="uv sync">Copy</button></div><div class="cmd"><span>Check during the stay</span><code>uv run o4t check --at 2026-11-25T12:00:00Z</code><button type="button" data-copy="uv run o4t check --at 2026-11-25T12:00:00Z">Copy</button></div><div class="cmd"><span>Check after it</span><code>uv run o4t check --at 2026-11-28T00:00:00Z</code><button type="button" data-copy="uv run o4t check --at 2026-11-28T00:00:00Z">Copy</button></div><div class="cmd"><span>Verify the repository</span><code>scripts/verify.sh</code><button type="button" data-copy="scripts/verify.sh">Copy</button></div></section>
 

@@ -30,6 +30,25 @@ CATALOG = [
     ("python", "who_can_open", "who may open a room at a time", "identity-and-access.md"),
     ("python", "merge_guests", "join guest records on loyalty number", "identity-and-access.md"),
 ]
+VISUALIZER = "https://github.com/bsommers/ontology-graph-visualizer"
+# (image, title, caption); captured with scripts/capture-visualizer.mjs
+SHOTS = [
+    (
+        "assets/screenshots/software.webp",
+        "Software delivery, four tiers in 3D",
+        "The cloud, CI/CD, security and operations stack from the software delivery articles.",
+    ),
+    (
+        "assets/screenshots/inspect.webp",
+        "Follow one mobile key up the tiers",
+        "Selecting Mobile Key #441 lights its lineage from the instance up to the upper ontology.",
+    ),
+    (
+        "assets/screenshots/hotel.webp",
+        "The hotel stack",
+        "Hospitality, building devices and network security stacked from BFO down to instances.",
+    ),
+]
 GALLERY = [
     ("diagrams/tiers.svg", "One door lock, followed up the four tiers"),
     ("diagrams/software-tiers.svg", "Software delivery: an image and a build, up the tiers"),
@@ -111,6 +130,12 @@ def page():
         f'<a href="articles/{doc}" download>raw</a></div>'
         for doc, name in ARTICLES
     )
+    shots = "".join(
+        f'<figure><button type="button" class="zoom"><img src="{src}" alt="{escape(cap)}" '
+        f'width="1920" height="1200"></button>'
+        f"<figcaption><strong>{escape(name)}</strong> {escape(cap)}</figcaption></figure>"
+        for src, name, cap in SHOTS
+    )
     title = "4-tier ontology demo"
     pitch = (
         "One hotel stay modelled in four tiers, from a BFO upper ontology to live records, "
@@ -145,9 +170,15 @@ def page():
 </ul>
 <nav><a href="https://github.com/{REPO}">GitHub repository</a>
 <button type="button" data-md="usermanual/README.md">User manual</button>
+<a href="#visualizer">3D views</a>
 <a href="#articles">Articles</a>
 <a href="#docs">Documentation</a></nav>
 </header>
+
+<section id="visualizer"><h2>See it in 3D</h2>
+<p>Views from the companion <a href="{VISUALIZER}">Ontology Graph Visualizer</a>, which draws the tiers
+as stacked plates. It carries its own sample data, so its counts differ from this repository's. Select a view to enlarge it.</p>
+<div class="shots">{shots}</div></section>
 
 <section><h2>Quickstart</h2><p>Needs Python 3.12+, uv and a checkout of the repository.</p>{quick}</section>
 

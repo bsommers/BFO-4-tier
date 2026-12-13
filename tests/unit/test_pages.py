@@ -40,3 +40,14 @@ def test_articles_are_published_and_listed():
         links = re.findall(r"\]\(([^)#:]+)\)", text)
         missing = [t for t in links if not (DOCS / "articles" / t).is_file()]
         assert not missing, name
+
+
+def test_screenshots_are_on_the_site_and_in_the_readme():
+    module = pages()
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    shots = [src for src, *_ in module.SHOTS]
+    assert sorted(shots) == sorted(f"assets/screenshots/{p.name}" for p in (DOCS / "assets/screenshots").glob("*.webp"))
+    for src in shots:
+        assert f'src="{src}"' in html, src
+        assert f"docs/{src}" in readme, src
