@@ -108,11 +108,25 @@ def card(title, change, command, lines, code):
     )
 
 
+def refusal():
+    """(command, output lines, exit code) of a real check-in that the rules refuse."""
+    with tempfile.TemporaryDirectory() as scratch:
+        out = io.StringIO()
+        event = ROOT / "events" / "check-in-206.json"
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = o4t(["apply", str(event), "--out", scratch])
+    return "o4t apply events/check-in-206.json", out.getvalue().splitlines(), code
+
+
 def render():
-    return {
+    cards = {
         name: card(title, change, *run(at, edit))
         for name, (title, change, at, edit) in RECIPES.items()
     }
+    cards["refused-check-in"] = card(
+        "A refused event changes nothing", "Room 206 is out of order", *refusal()
+    )
+    return cards
 
 
 def tool(name):

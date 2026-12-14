@@ -11,6 +11,19 @@ in at 15:15 on the 24th.
 | `data/smart-building.ttl` | lock, thermostat and lighting of Room 204, mobile key 441 |
 | `data/security-network.ttl` | guest, point-of-sale and back-office VLANs, one audit log |
 
+Two more reservations feed the events. 8850 is for Room 205, which has its own lock, thermostat
+and lighting, and has not checked in. 8860 is for Room 206, which is out of order.
+
+## Run the events
+
+```bash
+uv run o4t apply events/check-in-206.json    # refused: R1, the room is OutOfOrder
+uv run o4t apply events/check-in-8850.json
+uv run o4t apply events/check-out-8841.json --data output/state
+```
+
+[Running](../running.md#events) lists what each event changes.
+
 Everything is invented.
 
 Next: [Checking the rules](04-checking-the-rules.md)

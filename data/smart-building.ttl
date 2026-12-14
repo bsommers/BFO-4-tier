@@ -24,3 +24,14 @@ data:MobileKey_441 a iot:MobileKey ;
     iot:forReservation data:res_8841 ;
     iot:issuedTo data:guest_jane_doe ;
     iot:isActive true .
+
+# Room 205 is ready for the next arrival.
+data:Door_Lock_205 a iot:SmartLock ;
+    iot:installedOnRoom data:Room_205 .
+data:Thermostat_205 a iot:HVACController ;
+    iot:controlsRoom data:Room_205 ;
+    iot:targetTempCelsius 18.0 ;
+    iot:mode "Eco" .
+data:Lighting_205 a iot:LightingSystem ;
+    iot:controlsRoom data:Room_205 ;
+    iot:activeScene "Off" .

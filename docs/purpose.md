@@ -40,7 +40,9 @@ The rules model failures the hotel would care about:
 
 - **Input files are untrusted data.** Each is limited to 10 MiB and parsed as Turtle. A bad file
   rejects the whole load. The number of files in a `--data` directory is not limited.
-- **No network or server.** The command reads local files and prints. `owl:imports` is declarative:
+- **Event files are untrusted data.** At most 64 KiB, with exactly the expected fields; names are
+  letters, digits and underscores, so they never become Turtle or SPARQL text.
+- **No network or server.** The command reads local files, prints, and for `apply` writes one file. `owl:imports` is declarative:
   the loader reads the paths it is given and does not follow imports.
 - **Shapes and queries are trusted code.** `shapes/` and `queries/` hold SPARQL that runs against
   the data. Review changes to them as you would code.

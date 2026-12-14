@@ -12,6 +12,7 @@ QUICKSTART = [
     ("Install", "uv sync"),
     ("Check during the stay", "uv run o4t check --at 2026-11-25T12:00:00Z"),
     ("Check after it", "uv run o4t check --at 2026-11-28T00:00:00Z"),
+    ("Try a refused check-in", "uv run o4t apply events/check-in-206.json"),
     ("Verify the repository", "scripts/verify.sh"),
 ]
 # (category, name, description, document)
@@ -26,6 +27,7 @@ CATALOG = [
     ("rule", "R4 purge", "no payment token or ID scan after check-out", "rules.md"),
     ("command", "o4t check --at TIME", "check rules R1-R4 at a time", "running.md"),
     ("command", "o4t check --data DIR", "check another directory of instances", "running.md"),
+    ("command", "o4t apply EVENT.json", "check a guest in or out, or refuse", "running.md"),
     ("command", "scripts/verify.sh", "lint and tests", "running.md"),
     ("python", "who_can_open", "who may open a room at a time", "identity-and-access.md"),
     ("python", "merge_guests", "join guest records on loyalty number", "identity-and-access.md"),
@@ -63,6 +65,7 @@ GALLERY = [
     ("assets/examples/check-out.svg", "R2 and R4 after check-out"),
     ("assets/examples/isolation.svg", "R3: a lost isolation claim"),
     ("assets/examples/bad-input.svg", "Bad input exits 2"),
+    ("assets/examples/refused-check-in.svg", "A refused event changes nothing"),
 ]
 ARTICLES = [
     ("what-is-a-4-tier-ontology.md", "What is a 4-tier ontology?"),

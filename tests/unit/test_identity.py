@@ -21,14 +21,14 @@ def people(graph):
 
 def test_three_records_become_one_and_the_namesake_stays():
     graph = load(PATHS)
-    assert people(graph) == {*RECORDS, DATA.guest_namesake}
+    assert people(graph) == {*RECORDS, DATA.guest_namesake, DATA.guest_sam_rivera}
     merged = merge_guests(graph)
     survivor = min(RECORDS, key=str)
-    assert people(merged) == {survivor, DATA.guest_namesake}
+    assert people(merged) == {survivor, DATA.guest_namesake, DATA.guest_sam_rivera}
     assert (DATA.res_8841, HOSP.forGuest, survivor) in merged
     gone = set(RECORDS) - {survivor}
     assert not [t for t in merged if gone & set(t)]
-    assert people(graph) == {*RECORDS, DATA.guest_namesake}  # input untouched
+    assert people(graph) == {*RECORDS, DATA.guest_namesake, DATA.guest_sam_rivera}  # input untouched
 
 
 def test_same_name_without_a_number_stays_apart():

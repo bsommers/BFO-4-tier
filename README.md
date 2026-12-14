@@ -19,9 +19,9 @@ which carries its own sample data, so its counts differ from this repository's.
 
 <img src="docs/diagrams/tiers.svg" alt="One door lock followed up the four tiers" width="640">
 
-**Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4 and
-the `o4t check` command exist (plan Tasks 1-3). Events, export and lessons do not exist yet, and
-`who_can_open` is not on the command line.
+**Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4, and
+the `o4t check` and `o4t apply` commands exist (plan Tasks 1-4). Export and lessons do not exist
+yet, and `who_can_open` is not on the command line.
 
 ## Features
 
@@ -29,6 +29,7 @@ the `o4t check` command exist (plan Tasks 1-3). Events, export and lessons do no
 - A loader that rejects a bad file whole: syntax errors, undescribed terms, times without a timezone.
 - Four SHACL rules covering room status, mobile keys, network isolation and data purge.
 - A SPARQL query for who may open a room at a given time.
+- Check-in and check-out events that update the graph, or are refused and change nothing.
 - Guest records merged on a shared loyalty number, never on a name.
 
 ## Quickstart
@@ -39,6 +40,7 @@ Needs Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Run from a chec
 uv sync
 uv run o4t check --at 2026-11-25T12:00:00Z   # during the stay: prints "no findings"
 uv run o4t check --at 2026-11-28T00:00:00Z   # after it: the key is still active
+uv run o4t apply events/check-in-206.json    # refused: the room is out of order
 scripts/verify.sh                            # lint and tests
 ```
 
@@ -56,13 +58,14 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 |---|---|
 | `o4t check --at TIME` | Check rules R1-R4 at `TIME` (ISO 8601 with a timezone) |
 | `o4t check --at TIME --data DIR` | Check the `*.ttl` instance files in `DIR` instead of `data/` |
-| `o4t --help`, `o4t check --help` | Usage |
+| `o4t apply EVENT.json` | Apply a check-in or check-out and write the result to `output/state/` |
+| `o4t --help`, `o4t check --help`, `o4t apply --help` | Usage |
 
 | Exit code | Meaning |
 |---|---|
-| `0` | Checked, no findings |
-| `1` | Checked, rule violations |
-| `2` | The check could not be made |
+| `0` | Checked with no findings, or event applied |
+| `1` | Rule violations; a refused event writes nothing |
+| `2` | Could not be done: bad input |
 
 ## Documentation
 

@@ -58,3 +58,22 @@ data:PaymentToken_8841 a hosp:TemporaryPaymentToken ;
     hosp:holdsDataFor data:res_8841 .
 data:IDScan_8841 a hosp:IDVerificationScan ;
     hosp:holdsDataFor data:res_8841 .
+
+# A second stay, booked and not yet checked in (events/check-in-8850.json).
+data:guest_sam_rivera a mid:Person ;
+    rdfs:label "Sam Rivera" ;
+    hosp:loyaltyNumber "LN-3003" .
+data:res_8850 a hosp:Reservation ;
+    rdfs:label "Reservation 8850" ;
+    hosp:forGuest data:guest_sam_rivera ;
+    hosp:reservesRoom data:Room_205 ;
+    hosp:startsAt "2026-11-25T15:00:00Z"^^xsd:dateTime ;
+    hosp:endsAt "2026-11-28T11:00:00Z"^^xsd:dateTime .
+
+# Booked into a room that is out of order, so check-in is refused (events/check-in-206.json).
+data:res_8860 a hosp:Reservation ;
+    rdfs:label "Reservation 8860" ;
+    hosp:forGuest data:guest_namesake ;
+    hosp:reservesRoom data:Room_206 ;
+    hosp:startsAt "2026-11-25T15:00:00Z"^^xsd:dateTime ;
+    hosp:endsAt "2026-11-26T11:00:00Z"^^xsd:dateTime .

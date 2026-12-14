@@ -5,8 +5,8 @@ from rdflib import Graph, URIRef
 LOYALTY = URIRef("https://example.org/o4t/hosp#loyaltyNumber")
 
 
-def merge_guests(graph: Graph) -> Graph:
-    """A new graph where records joined by a loyalty number use the lowest of their IRIs."""
+def canonical(graph: Graph):
+    """A function from a node to the lowest IRI among the records that are the same guest."""
     parent: dict = {}
 
     def root(node):
@@ -22,7 +22,12 @@ def merge_guests(graph: Graph) -> Graph:
         low, high = sorted((root(first), root(record)), key=str)
         if low != high:
             parent[high] = low
+    return root
 
+
+def merge_guests(graph: Graph) -> Graph:
+    """A new graph where records joined by a loyalty number use the lowest of their IRIs."""
+    root = canonical(graph)
     merged = Graph()
     for prefix, namespace in graph.namespaces():
         merged.bind(prefix, namespace)

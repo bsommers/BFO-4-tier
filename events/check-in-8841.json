@@ -1,0 +1,7 @@
+{
+  "type": "check_in",
+  "reservation": "res_8841",
+  "guest": "guest_jane_doe",
+  "room": "204",
+  "at": "2026-11-24T15:15:00Z"
+}

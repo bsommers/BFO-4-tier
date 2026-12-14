@@ -14,7 +14,8 @@
 | Identity | `src/ontology4tier/identity.py` | merge guest records |
 | Rules | `src/ontology4tier/rules.py`, `shapes/hotel.shacl.ttl` | findings at a time |
 | Access | `src/ontology4tier/access.py`, `queries/who_can_open.rq` | grants at a time |
-| Command line | `src/ontology4tier/cli.py` | `o4t check` |
+| Events | `src/ontology4tier/events.py`, `events/*.json` | apply a check-in or check-out, or refuse it |
+| Command line | `src/ontology4tier/cli.py` | `o4t check`, `o4t apply` |
 
 Runtime dependencies are `rdflib` and `pyshacl`.
 
@@ -33,9 +34,15 @@ Runtime dependencies are `rdflib` and `pyshacl`.
 
 ## State and storage
 
-There is no database and nothing is written. Graphs live in memory for one run. `merge_guests` and
-`check` work on new graphs and leave their input unchanged. There are no storage layers and no
-networking.
+There is no database. Graphs live in memory for one run. `merge_guests`, `check` and `apply` work
+on new graphs and leave their input unchanged. Only `o4t apply` writes: it replaces `state.ttl` in
+its output directory, after reading the Turtle back to confirm that it is the same graph. There is
+no networking.
+
+## Applying an event
+
+`apply` changes a copy of the graph, then runs the rules at the event's time on the graph before
+and after. It refuses the event if a finding is new, or remains on something the event touched.
 
 ## Design decisions
 
