@@ -1,0 +1,13 @@
+{
+  "source_path": "spec/You-said-Help-me-draft-a-quick-article-on-4-tier-o.md",
+  "type": "SPEC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "You said Help me draft a quick article on 4-tier o",
+  "summary": "Gemini chat export: a 4-tier ontology article draft for cybersecurity, IT, and software factories, plus a build specification for a GitHub demo repo.",
+  "scope": ["4-tier ontology", "BFO", "CCO", "UCO", "STIX 2.1", "MITRE D3FEND", "SPDX", "CycloneDX", "SLSA", "ITIL/CMDB", "LinkML", "OWL 2", "SHACL", "RDF triple store", "Neo4j", "CI/CD policy gate", "SBOM", "CVE", "GitHub demo repository"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": 2,
+  "notes": "MANIFEST_TYPE=SPEC applied as authoritative. Content is mixed: a Q&A export containing an explanatory article (DOC-like) and a repo build specification (file tree, component contracts, URI patterns, make targets) that supports SPEC. Confidence capped at medium because the source is a chat export, not a formal spec. source_hash could not be computed: no shell tool was available, so the file is written as *-UNHASHED.json and must be renamed to {slug}-{first 8 hex of SHA-256 of source_path}.json by the orchestrator."
+}

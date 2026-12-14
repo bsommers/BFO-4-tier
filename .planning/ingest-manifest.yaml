@@ -1,0 +1,10 @@
+docs:
+  - path: .planning/scope-brief.md
+    type: PRD
+    precedence: 0
+  - path: docs/plans/001-four-tier-demo.md
+    type: DOC
+    precedence: 1
+  - path: spec/You-said-Help-me-draft-a-quick-article-on-4-tier-o.md
+    type: SPEC
+    precedence: 2

@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/plans/001-four-tier-demo.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Plan 001: 4-tier ontology class demo (hotel, smart building, network security)",
+  "summary": "Plan for a four-tier ontology class demo of a hotel, smart building and network security model, with rules, events, export and lessons.",
+  "scope": [
+    "four-tier ontology",
+    "hotel model",
+    "smart building",
+    "network security",
+    "BFO",
+    "SHACL rules",
+    "events",
+    "JSON scene export",
+    "course lessons"
+  ],
+  "cross_refs": [
+    "../../spec/You-said-Help-me-draft-a-quick-article-on-4-tier-o.md",
+    "spec/hospitality-ontology-build-spec.md",
+    "src/ingest/hospitalitySample.ts",
+    "docs/class/NN-*.md",
+    "articles/why-four-tiers-in-a-hotel.md"
+  ],
+  "locked": false,
+  "precedence": 1,
+  "notes": ""
+}

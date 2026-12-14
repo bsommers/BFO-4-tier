@@ -1,0 +1,13 @@
+{
+  "source_path": ".planning/scope-brief.md",
+  "type": "PRD",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Scope brief: beyond the demo",
+  "summary": "Project-owner scope for growing past the Plan 001 demo: more domains, integrations, graph database, course, articles and book.",
+  "scope": ["domains", "hospitality", "software development", "product management", "AI product management", "IoT", "cybersecurity", "AI", "ontology visualizer", "ontology exchange tools", "graph database", "W3C standards", "SHACL", "Protégé", "ontology course", "Substack articles", "book", "Plan 001", "GSD roadmap"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": 0,
+  "notes": "Filename hash not applied: this agent has no shell or hashing tool, so the SHA-256 prefix could not be computed. File is written as scope-brief-nohash.json; rename to scope-brief-{first 8 hex of SHA-256 of the source path}.json once computed. Type and precedence come from the manifest; the document has goals, proposed stages and open questions but no user stories or acceptance criteria."
+}
