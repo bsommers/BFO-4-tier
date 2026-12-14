@@ -12,10 +12,11 @@
 | 2 | `ontology/tier2-middle.ttl` | local middle tier, modelled on CCO but not importing it |
 | 3 | `ontology/tier3-hospitality.ttl` | hotel operations |
 | 3 | `ontology/tier3-iot-security.ttl` | devices, mobile keys, network segments |
+| 3 | `ontology/tier3-vocabulary.ttl` | tags for filtering (SKOS) |
 | 4 | `data/*.ttl` | instances |
 
 A file imports only its own tier or a lower-numbered one. The IoT file imports the hospitality file,
-its sibling in tier 3. Namespaces are under `https://example.org/o4t/` (`mid`, `hosp`, `iot`, `data`).
+its sibling in tier 3. Namespaces are under `https://example.org/o4t/` (`mid`, `hosp`, `iot`, `voc`, `data`).
 
 ## Classes
 
@@ -27,6 +28,7 @@ its sibling in tier 3. Namespaces are under `https://example.org/o4t/` (`mid`, `
 | Artifact → NetworkNode | material entity | |
 | InformationContentEntity | generically dependent continuant | `hosp:Reservation`, `hosp:TemporaryPaymentToken`, `hosp:IDVerificationScan`, `iot:VLAN` → `GuestVLAN`, `RestrictedVLAN` |
 | AuthenticationToken | (information content entity) | `iot:MobileKey` |
+| CategoryScheme, CategoryTag | (information content entity) | instances in the vocabulary file |
 | AuditLog, AccessControlPolicy, DataRetentionRule | (information content entity) | |
 
 Three classes attach directly to tier 1: `hosp:GuestRole` (role), and `hosp:CheckInEvent` and
@@ -57,6 +59,24 @@ Tier 1 declares continuant and occurrent disjoint.
 
 `rdfs:domain` and `rdfs:range` describe meaning; they do not reject data. Checks are in
 [Rules](rules.md).
+
+## Tags
+
+`ontology/tier3-vocabulary.ttl` holds one SKOS concept scheme, data sensitivity:
+
+| Tag | Broader | Other spellings | Tagged in the sample |
+|---|---|---|---|
+| sensitive data | | | |
+| payment data | sensitive data | card data, PCI | `PaymentToken_8841`, `POS_VLAN` |
+| identity data | sensitive data | ID document, KYC | `IDScan_8841` |
+
+`mid:taggedWith` attaches a tag. A tag is a `skos:Concept`, not a class, so adding one changes no
+class hierarchy. Inference is off, so [`queries/tagged.rq`](../queries/tagged.rq) follows
+`skos:broader*` itself: asking for sensitive data also finds payment and identity data.
+
+Rules never read tags, because a missing tag would then pass a check. If a rule needs a
+distinction, model it as a class or property. `skos:altLabel` normalises spellings of a tag; it is
+not used to merge people.
 
 ## Extending
 

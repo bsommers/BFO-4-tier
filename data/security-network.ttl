@@ -4,9 +4,11 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix mid: <https://example.org/o4t/mid#> .
 @prefix iot: <https://example.org/o4t/iot#> .
+@prefix voc: <https://example.org/o4t/vocab#> .
 @prefix data: <https://example.org/o4t/data#> .
 
 <https://example.org/o4t/security-network> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-vocabulary> ;
     owl:imports <https://example.org/o4t/tier3-iot-security> ;
     owl:imports <https://example.org/o4t/hotel-ops> ;
     owl:imports <https://example.org/o4t/smart-building> .
@@ -15,6 +17,7 @@ data:Guest_VLAN_204 a iot:GuestVLAN ;
     iot:vlanID 204 ;
     iot:isolatedFrom data:POS_VLAN, data:BackOffice_VLAN .
 data:POS_VLAN a iot:RestrictedVLAN ;
+    mid:taggedWith voc:PaymentData ;
     rdfs:label "point-of-sale VLAN" ;
     iot:vlanID 10 .
 data:BackOffice_VLAN a iot:RestrictedVLAN ;

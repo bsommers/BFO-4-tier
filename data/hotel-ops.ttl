@@ -5,9 +5,11 @@
 @prefix mid: <https://example.org/o4t/mid#> .
 @prefix hosp: <https://example.org/o4t/hosp#> .
 @prefix iot: <https://example.org/o4t/iot#> .
+@prefix voc: <https://example.org/o4t/vocab#> .
 @prefix data: <https://example.org/o4t/data#> .
 
 <https://example.org/o4t/hotel-ops> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-vocabulary> ;
     owl:imports <https://example.org/o4t/tier3-hospitality> .
 
 # The property system's record of the guest.
@@ -55,8 +57,10 @@ data:CheckIn_8841 a hosp:CheckInEvent ;
 
 # Held only for the length of the stay.
 data:PaymentToken_8841 a hosp:TemporaryPaymentToken ;
+    mid:taggedWith voc:PaymentData ;
     hosp:holdsDataFor data:res_8841 .
 data:IDScan_8841 a hosp:IDVerificationScan ;
+    mid:taggedWith voc:IdentityData ;
     hosp:holdsDataFor data:res_8841 .
 
 # A second stay, booked and not yet checked in (events/check-in-8850.json).

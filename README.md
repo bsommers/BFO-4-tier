@@ -30,6 +30,7 @@ yet, and `who_can_open` is not on the command line.
 - Four SHACL rules covering room status, mobile keys, network isolation and data purge.
 - A SPARQL query for who may open a room at a given time.
 - Check-in and check-out events that update the graph, or are refused and change nothing.
+- SKOS tags for data sensitivity, which no rule depends on.
 - Guest records merged on a shared loyalty number, never on a name.
 
 ## Quickstart

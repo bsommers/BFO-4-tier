@@ -21,6 +21,7 @@ CATALOG = [
     ("tier", "Tier 2: middle", "person, facility, artifact, information content", "ontology-model.md"),
     ("tier", "Tier 3: domain", "room, reservation, smart lock, mobile key, VLAN", "ontology-model.md"),
     ("tier", "Tier 4: instance", "Room 204, reservation 8841, mobile key 441", "usermanual/03-the-sample-stay.md"),
+    ("tier", "Tier 3: tags", "SKOS data-sensitivity tags, read by no rule", "ontology-model.md"),
     ("rule", "R1 room status", "a room has exactly one of four statuses", "rules.md"),
     ("rule", "R2 mobile keys", "an active key needs a current, checked-in stay", "rules.md"),
     ("rule", "R3 isolation", "guest VLANs cannot reach restricted ones", "rules.md"),

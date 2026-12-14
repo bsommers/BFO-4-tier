@@ -14,6 +14,8 @@ in at 15:15 on the 24th.
 Two more reservations feed the events. 8850 is for Room 205, which has its own lock, thermostat
 and lighting, and has not checked in. 8860 is for Room 206, which is out of order.
 
+The payment token, the ID scan and the point-of-sale VLAN carry [sensitivity tags](../ontology-model.md#tags).
+
 ## Run the events
 
 ```bash

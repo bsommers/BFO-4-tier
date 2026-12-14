@@ -12,6 +12,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
 - Articles are readable on the site.
 - Apache License 2.0.
 - `o4t apply` for check-in and check-out events, with example event files (plan Task 4).
+- SKOS data-sensitivity tags, with a query that follows broader tags.
 - A second and third sample reservation, and devices for Room 205.
 - Screenshots of the companion 3D visualizer in the README and on the site, with a capture script.
 

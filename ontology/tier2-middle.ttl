@@ -41,6 +41,16 @@ mid:AccessControlPolicy a owl:Class ;
 mid:DataRetentionRule a owl:Class ;
     rdfs:label "data retention rule" ;
     rdfs:subClassOf mid:InformationContentEntity .
+mid:CategoryScheme a owl:Class ;
+    rdfs:label "category scheme" ;
+    rdfs:subClassOf mid:InformationContentEntity .
+mid:CategoryTag a owl:Class ;
+    rdfs:label "category tag" ;
+    rdfs:subClassOf mid:InformationContentEntity ;
+    rdfs:comment "A label for filtering. If a rule must read it, model it as a class or property instead." .
+mid:taggedWith a owl:ObjectProperty ;
+    rdfs:label "taggedWith" ;
+    rdfs:range mid:CategoryTag .
 mid:bearerOf a owl:ObjectProperty ;
     rdfs:label "bearerOf" ;
     rdfs:domain obo:BFO_0000004 ;

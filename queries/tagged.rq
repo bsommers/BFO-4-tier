@@ -1,0 +1,10 @@
+# Everything tagged with ?tag or a narrower tag. Inference is off, so the path is followed here.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX mid: <https://example.org/o4t/mid#>
+
+SELECT DISTINCT ?thing
+WHERE {
+    ?thing mid:taggedWith ?narrower .
+    ?narrower skos:broader* ?tag .
+}
+ORDER BY ?thing

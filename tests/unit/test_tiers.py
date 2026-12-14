@@ -12,6 +12,7 @@ FILES = {
     "tier2-middle.ttl": 2,
     "tier3-hospitality.ttl": 3,
     "tier3-iot-security.ttl": 3,
+    "tier3-vocabulary.ttl": 3,
     "hotel-ops.ttl": 4,
     "smart-building.ttl": 4,
     "security-network.ttl": 4,

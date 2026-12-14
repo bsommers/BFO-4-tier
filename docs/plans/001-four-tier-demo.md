@@ -39,6 +39,7 @@ ontology/*.ttl -> rules, queries
 | `ontology/tier2-middle.ttl` | 2 | `cco-bridge` |
 | `ontology/tier3-hospitality.ttl` | 3 | `hosp-domain` |
 | `ontology/tier3-iot-security.ttl` | 3 | `iot-sec-domain` |
+| `ontology/tier3-vocabulary.ttl` | 3 | `vocabulary` |
 | `data/hotel-ops.ttl` | 4 | `hotel-ops` |
 | `data/smart-building.ttl` | 4 | `smart-building-iot` |
 | `data/security-network.ttl` | 4 | `security-network` |

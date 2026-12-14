@@ -1,0 +1,28 @@
+# Tier 3: tags for filtering and reporting (SKOS). Concepts, not classes; no rule reads them.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix voc: <https://example.org/o4t/vocab#> .
+
+<https://example.org/o4t/tier3-vocabulary> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier2-middle> .
+
+voc:DataSensitivity a skos:ConceptScheme, mid:CategoryScheme ;
+    rdfs:label "data sensitivity" .
+
+voc:SensitiveData a skos:Concept, mid:CategoryTag ;
+    skos:inScheme voc:DataSensitivity ;
+    skos:prefLabel "sensitive data"@en .
+
+voc:PaymentData a skos:Concept, mid:CategoryTag ;
+    skos:inScheme voc:DataSensitivity ;
+    skos:broader voc:SensitiveData ;
+    skos:prefLabel "payment data"@en ;
+    skos:altLabel "card data"@en, "PCI"@en .
+
+voc:IdentityData a skos:Concept, mid:CategoryTag ;
+    skos:inScheme voc:DataSensitivity ;
+    skos:broader voc:SensitiveData ;
+    skos:prefLabel "identity data"@en ;
+    skos:altLabel "ID document"@en, "KYC"@en .
