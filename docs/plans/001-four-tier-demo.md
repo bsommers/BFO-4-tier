@@ -82,12 +82,20 @@ Classes follow the visualizer sample. These points change, and each is a class e
 - Guest records from the PMS, a booking site and a spa app merge only on a declared shared
   identifier (loyalty number), never on name.
 - CLI: `o4t check --at T | apply EVENT.json | who-can-open ROOM --at T | export`.
+  `check`, `who-can-open` and `apply` take `--fresh`; `check`, `who-can-open` and `export` take
+  `--overlay DIR` (`ontology/` and `data/` folders whose files replace those of the same name or
+  are added). `check`, `who-can-open` and `apply` continue from `output/state/state.ttl` when an
+  earlier `apply` left one (`--data` or `--fresh` override). `who_can_open` merges guest records as
+  `check` does and names the record the key was issued to.
   `check` and `apply` exit `0` clean, `1` violations, `2` error (bad input, naive time,
   unknown room or reservation). An incomplete check never exits `0`.
 
 ### 4.4 Export (`export.py`)
 
-`to_scene(graph) -> dict` with `schemaVersion`, `id`, `title`, `graphs`, `nodes`, `edges`.
+`to_scene(schema, data) -> dict` with `schemaVersion`, `id`, `title`, `graphs`,
+`nodes`, `edges`. It takes the parsed parts per file, not one merged graph, because `tier` and
+`graphId` come from the defining file. `export` reads the seed data (or `--data`), never the state
+file.
 - Nodes are classes, instances, events (`kind: "event"`) and shapes (`kind: "shape"`, text in
   `constraints`, `sh:targetClass` edge). `tier` and `graphId` come from the defining file.
 - `id` matches the sample's style (`hosp:Room`, `Room_204`); `uri` holds the full IRI.

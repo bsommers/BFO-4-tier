@@ -10,12 +10,14 @@
 |---|---|---|
 | Model, tiers 1-3 | `ontology/*.ttl` | classes and properties |
 | Instances, tier 4 | `data/*.ttl` | the things that exist |
-| Loader | `src/ontology4tier/loader.py` | merge files into one graph, or fail |
+| Loader | `src/ontology4tier/loader.py` | merge files into one graph, or fail; also parse each file on its own |
+| Model files | `src/ontology4tier/model.py` | choose the files to load: the seed data, the state file or an overlay |
 | Identity | `src/ontology4tier/identity.py` | merge guest records |
 | Rules | `src/ontology4tier/rules.py`, `shapes/hotel.shacl.ttl` | findings at a time |
-| Access | `src/ontology4tier/access.py`, `queries/who_can_open.rq` | grants at a time |
+| Access | `src/ontology4tier/access.py`, `queries/who_can_open.rq` | grants at a time, with guest records merged |
 | Events | `src/ontology4tier/events.py`, `events/*.json` | apply a check-in or check-out, or refuse it |
-| Command line | `src/ontology4tier/cli.py` | `o4t check`, `o4t apply` |
+| Export | `src/ontology4tier/export.py`, `schemas/scene-1.0.0.schema.json` | the model as a scene file for the visualizer |
+| Command line | `src/ontology4tier/cli.py` | `o4t check`, `o4t who-can-open`, `o4t apply`, `o4t export` |
 
 Runtime dependencies are `rdflib` and `pyshacl`.
 
@@ -36,8 +38,10 @@ Runtime dependencies are `rdflib` and `pyshacl`.
 
 There is no database. Graphs live in memory for one run. `merge_guests`, `check` and `apply` work
 on new graphs and leave their input unchanged. Only `o4t apply` writes: it replaces `state.ttl` in
-its output directory, after reading the Turtle back to confirm that it is the same graph. There is
-no networking.
+its output directory, after reading the Turtle back to confirm that it is the same graph, and
+`o4t export` writes one file, `output/hotel-4tier.json` by default. `check`, `who-can-open` and
+`apply` continue from `state.ttl` when it exists (`model.resolve_data`), unless `--data`, `--fresh`
+or `--overlay` says otherwise. There is no networking.
 
 ## Applying an event
 

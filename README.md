@@ -20,15 +20,18 @@ which carries its own sample data, so its counts differ from this repository's.
 <img src="docs/diagrams/tiers.svg" alt="One door lock followed up the four tiers" width="640">
 
 **Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4, and
-the `o4t check` and `o4t apply` commands exist (plan Tasks 1-4). Export and lessons do not exist
-yet, and `who_can_open` is not on the command line.
+the `o4t check`, `o4t who-can-open`, `o4t apply` and `o4t export` commands exist. The class in
+[`docs/class/`](docs/class/README.md) is not complete.
 
 ## Features
 
 - A four-tier model in Turtle, with tests that no file refers to a higher tier.
 - A loader that rejects a bad file whole: syntax errors, undescribed terms, times without a timezone.
 - Four SHACL rules covering room status, mobile keys, network isolation and data purge.
-- A SPARQL query for who may open a room at a given time.
+- A SPARQL query for who may open a room at a given time, with guest records merged as `check` does, and an `o4t who-can-open` command for it.
+- `o4t export`, which writes the model as a scene file for the companion visualizer.
+- Events that chain: each `apply` writes `output/state/state.ttl` and later commands continue from it; `--fresh` starts again from `data/`.
+- `--overlay DIR`, which loads your own `ontology/` and `data/` files over the repository's.
 - Check-in and check-out events that update the graph, or are refused and change nothing.
 - SKOS tags for data sensitivity, which no rule depends on.
 - Guest records merged on a shared loyalty number, never on a name.
@@ -42,6 +45,7 @@ uv sync
 uv run o4t check --at 2026-11-25T12:00:00Z   # during the stay: prints "no findings"
 uv run o4t check --at 2026-11-28T00:00:00Z   # after it: the key is still active
 uv run o4t apply events/check-in-206.json    # refused: the room is out of order
+uv run o4t who-can-open Room_204 --at 2026-11-25T12:00:00Z   # data:guest_jane_doe data:MobileKey_441 data:Door_Lock_204
 scripts/verify.sh                            # lint and tests
 ```
 
@@ -58,15 +62,23 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 | Command | Meaning |
 |---|---|
 | `o4t check --at TIME` | Check rules R1-R4 at `TIME` (ISO 8601 with a timezone) |
-| `o4t check --at TIME --data DIR` | Check the `*.ttl` instance files in `DIR` instead of `data/` |
+| `o4t check --at TIME --data DIR` | Check the `*.ttl` instance files in `DIR` instead of the default |
+| `o4t who-can-open ROOM --at TIME` | List `guest key lock` for the keys that open `ROOM` at `TIME`, or `no one` |
 | `o4t apply EVENT.json` | Apply a check-in or check-out and write the result to `output/state/` |
-| `o4t --help`, `o4t check --help`, `o4t apply --help` | Usage |
+| `o4t export [--out FILE]` | Write the scene file for the visualizer, by default `output/hotel-4tier.json` |
+| `--fresh` (`check`, `who-can-open`, `apply`) | Start from `data/`, ignoring `output/state/state.ttl` |
+| `--overlay DIR` (`check`, `who-can-open`, `export`) | Load `DIR/ontology/` and `DIR/data/` files over the repository's; the same name replaces |
+| `o4t --help`, `o4t check --help`, `o4t who-can-open --help`, `o4t apply --help`, `o4t export --help` | Usage |
+
+Without `--data` or `--fresh`, `check`, `who-can-open` and `apply` continue from the state file an
+earlier `apply` left, and say so on standard error. Otherwise they read `data/`. `export` reads
+`data/` unless given `--data`.
 
 | Exit code | Meaning |
 |---|---|
-| `0` | Checked with no findings, or event applied |
+| `0` | Checked with no findings, answered, event applied, or exported |
 | `1` | Rule violations; a refused event writes nothing |
-| `2` | Could not be done: bad input |
+| `2` | Could not be done: bad input, `--data` with `--fresh`, a bad overlay or an unreadable state file |
 
 ## Documentation
 
@@ -80,7 +92,7 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 | [How-to](docs/how-to.md) | recipes and troubleshooting |
 | [Ontology model](docs/ontology-model.md) | the tiers, classes and relationships |
 | [Rules](docs/rules.md) | R1-R4 in detail |
-| [Identity and access](docs/identity-and-access.md) | record merging and `who_can_open` |
+| [Identity and access](docs/identity-and-access.md) | record merging and `who-can-open` |
 | [Diagrams](docs/diagrams/README.md) | visual catalog |
 
 ## Articles
@@ -107,8 +119,10 @@ R2 data:MobileKey_441: active, but no reservation covers this time
 | `docs/` | documentation; [plan](docs/plans/001-four-tier-demo.md) |
 | `articles/` | articles |
 | `spec/` | original notes and build specification |
-| `events/`, `schemas/`, `docs/class/` | placeholders for later tasks |
-| `output/` | generated files, not tracked |
+| `events/` | example event files for `o4t apply` |
+| `schemas/` | the JSON Schema of the scene file |
+| `docs/class/` | the class lessons, in progress |
+| `output/` | generated files (the scene file, `state/`, lesson work folders), not tracked |
 
 All people, rooms and numbers in the data are invented.
 

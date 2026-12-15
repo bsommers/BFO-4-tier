@@ -15,10 +15,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
 - SKOS data-sensitivity tags, with a query that follows broader tags.
 - A second and third sample reservation, and devices for Room 205.
 - Screenshots of the companion 3D visualizer in the README and on the site, with a capture script.
+- `o4t export`, which writes the model as a scene document for the visualizer, with a JSON Schema
+  in `schemas/`.
+- `o4t who-can-open ROOM --at TIME`.
+- `--fresh` on `check`, `who-can-open` and `apply`, and `--overlay DIR` on `check`, `who-can-open`
+  and `export`.
 
 ### Changed
 
 - The tiers diagram runs left to right and takes less room in the README.
+- `apply`, `check` and `who-can-open` continue from `output/state/state.ttl` when an earlier
+  `apply` left one, and say so on standard error. Use `--fresh` to start from `data/`.
+- `who_can_open` merges guest records that share a loyalty number, as `check` does, and names the
+  record the key was issued to.
 
 ## [0.1.0] - 2026-12-12
 
