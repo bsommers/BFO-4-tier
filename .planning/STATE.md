@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Finish the Class Demo
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-15T23:16:24.750Z"
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-12-15T23:22:00.073Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 01 execution started
-state_head: 549076d974146b184f44ac55c72427322762d5c5
+state_head: 1148271273c69a470048fd2e37f5fc65c47f2cf8
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 9
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 01 (Finish the Class Demo) — EXECUTING
-Plan: 3 of 9
+Plan: 4 of 9
 Status: Ready to execute
 Last activity: 2026-12-14 — Phase 01 execution started
 
@@ -57,6 +57,7 @@ Progress: [░░░░░░░░░░] 0%
 |------|----------|-------|-------|
 | Phase 01 P01 | 1 session | 3 tasks | 9 files |
 | Phase 01 P02 | 20min | 2 tasks | 3 files |
+| Phase 01 P03 | 25min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,8 @@ Decisions are logged in the PROJECT.md Key Decisions table. No ADRs; nothing is 
 - Roadmap assumes standard granularity and sequential phase numbers (config sets neither).
 - [Phase 01]: jsonschema is a dev-only dependency (user approved); shape nodes only for NodeShapes with sh:targetClass
 - [Phase 01]: Date-times exported with explicit +00:00 offset; export limits read at call time
+- [Phase 01]: who_can_open merges guests via merge_guests and reports the issued-to record (01-03)
+- [Phase 01]: Commands chain through output/state/state.ttl by default; --fresh ignores it; --overlay ignores it (01-03)
 
 ### Pending Todos
 
@@ -91,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-15T23:16:24.732Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-15T23:22:00.058Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None
