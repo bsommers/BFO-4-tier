@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Finish the Class Demo
 status: executing
-stopped_at: Completed 01-06-PLAN.md
-last_updated: "2026-12-15T23:36:37.832Z"
+stopped_at: Completed 01-07-PLAN.md
+last_updated: "2026-12-15T23:41:38.575Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 01 execution started
-state_head: 38b098eeb33aefbbd2530aea4806e69093d54f54
+state_head: 68a3bf002da0d7287890cb9fc3977ff64f7e6430
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 9
-  completed_plans: 6
+  completed_plans: 7
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 01 (Finish the Class Demo) — EXECUTING
-Plan: 7 of 9
+Plan: 8 of 9
 Status: Ready to execute
 Last activity: 2026-12-14 — Phase 01 execution started
 
@@ -61,6 +61,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P04 | 25min | 3 tasks | 13 files |
 | Phase 01 P05 | 20min | 3 tasks | 13 files |
 | Phase 01 P06 | 40min | 3 tasks | 14 files |
+| Phase 01 P07 | 1 session | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. No ADRs; nothing is 
 - [Phase 01]: Commands chain through output/state/state.ttl by default; --fresh ignores it; --overlay ignores it (01-03)
 - [Phase 01]: Lesson checkers report loader errors in learner files as AssertionError; a missing work folder fails with the copy command and never reads the main model
 - [Phase 01]: Lesson 4 merges guest records by adding the missing loyalty number; the key stays issued to the spa record
+- [Phase 01]: Lesson 7 checker asks for the shape of the export (new tier-3 graph, classes reaching tier 1, linked tier-4 instances), never the solution's names
 
 ### Pending Todos
 
@@ -99,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-15T23:36:37.814Z
-Stopped at: Completed 01-06-PLAN.md
+Last session: 2026-12-15T23:41:38.557Z
+Stopped at: Completed 01-07-PLAN.md
 Resume file: None
