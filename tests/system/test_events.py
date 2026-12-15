@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from rdflib import RDF, Literal, Namespace
 
+from ontology4tier import cli
 from ontology4tier.cli import main
 from ontology4tier.loader import load
 
@@ -92,3 +93,91 @@ def test_bad_events_exit_2(tmp_path, change):
     out = tmp_path / "state"
     assert main(["apply", str(path), "--out", str(out)]) == 2
     assert not out.exists()
+
+
+# D-06: later commands continue from the state file; --fresh goes back to the seed data.
+STAY_OVER = "2026-11-27T12:00:00Z"
+AFTER_CHECK_OUT = "2026-11-26T12:00:00Z"
+
+
+def state_dir():
+    return Path(cli.STATE_DIR)
+
+
+def chain():
+    assert main(["apply", str(EVENTS / "check-in-8850.json")]) == 0
+    assert main(["apply", str(EVENTS / "check-out-8841.json")]) == 0
+
+
+def test_apply_chains_and_check_reads_the_state(capsys):
+    chain()
+    capsys.readouterr()
+    assert (state_dir() / "state.ttl").is_file()
+    assert main(["check", "--at", STAY_OVER]) == 0
+    captured = capsys.readouterr()
+    assert captured.out == "no findings\n"
+    assert "using state file" in captured.err and "--fresh" in captured.err
+    assert main(["check", "--at", STAY_OVER, "--fresh"]) == 1
+    assert "using state file" not in capsys.readouterr().err
+
+
+def test_who_can_open_reads_the_state(capsys):
+    chain()
+    capsys.readouterr()
+    assert main(["who-can-open", "Room_204", "--at", AFTER_CHECK_OUT]) == 0
+    captured = capsys.readouterr()
+    assert captured.out == "no one\n" and "using state file" in captured.err
+    assert main(["who-can-open", "Room_204", "--at", AFTER_CHECK_OUT, "--fresh"]) == 0
+    assert capsys.readouterr().out == "data:guest_jane_doe data:MobileKey_441 data:Door_Lock_204\n"
+
+
+def test_the_state_line_is_on_stderr_only(capsys):
+    chain()
+    capsys.readouterr()
+    main(["check", "--at", STAY_OVER])
+    assert "state file" not in capsys.readouterr().out
+
+
+def test_fresh_leaves_the_state_alone_and_apply_fresh_overwrites_it():
+    chain()
+    path = state_dir() / "state.ttl"
+    first = path.read_bytes()
+    assert main(["check", "--at", STAY_OVER, "--fresh"]) == 1
+    assert path.read_bytes() == first
+    assert main(["apply", str(EVENTS / "check-in-8850.json"), "--fresh"]) == 0
+    assert path.read_bytes() != first
+    inside = graph_of(state_dir())
+    assert inside.value(DATA.MobileKey_441, IOT.isActive).toPython() is True
+
+
+def test_explicit_data_wins_over_the_state(capsys):
+    chain()
+    capsys.readouterr()
+    assert main(["check", "--at", STAY_OVER, "--data", str(ROOT / "data")]) == 1
+    assert "using state file" not in capsys.readouterr().err
+
+
+def test_data_with_fresh_exits_2(capsys):
+    assert main(["check", "--at", STAY_OVER, "--data", str(ROOT / "data"), "--fresh"]) == 2
+    assert capsys.readouterr().out == ""
+    assert main(["apply", str(EVENTS / "check-in-8850.json"), "--data", "x", "--fresh"]) == 2
+
+
+@pytest.mark.parametrize(
+    "args",
+    [["check", "--at", STAY_OVER], ["who-can-open", "Room_204", "--at", STAY_OVER]],
+    ids=["check", "who-can-open"],
+)
+def test_a_corrupt_state_exits_2_and_never_uses_the_seed(capsys, args):
+    state_dir().mkdir(parents=True)
+    (state_dir() / "state.ttl").write_text("data:x a .\n", encoding="utf-8")
+    assert main(args) == 2
+    captured = capsys.readouterr()
+    assert captured.out == "" and "state.ttl" in captured.err
+
+
+def test_a_corrupt_state_stops_apply_too(capsys):
+    state_dir().mkdir(parents=True)
+    (state_dir() / "state.ttl").write_text("data:x a .\n", encoding="utf-8")
+    assert main(["apply", str(EVENTS / "check-in-8850.json")]) == 2
+    assert "state.ttl" in capsys.readouterr().err
