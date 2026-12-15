@@ -455,12 +455,16 @@ Not applicable; no technology change. Deprecated in this repo after the phase: "
 | A4 | `--fresh` (ignore, not delete) satisfies "a reset option returns to the seed data" | Pattern 3 | Rename or add deletion |
 | A5 | "5,000 instances" means typed Tier 4 individuals in complete stays | Pitfall 4 | A different mix may be slower |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should `export` follow the state file too?** D-06 names only `apply`, `check` and `who-can-open`. Recommendation: no (keeps per-file graphs and determinism); allow `--data output/state`.
+   - RESOLVED: no. `export` reads the seed data unless `--data` is given (01-01 Task 1; 01-03 changes the default only for `check`, `who-can-open` and `apply`).
 2. **Is `--overlay` acceptable as a new option?** Plan 001's CLI line does not have it, but without it lessons 2, 3 and 7 cannot be run from the CLI. Recommendation: add it and record it in Plan 001.
+   - RESOLVED: yes. 01-03 Task 2 adds it; 01-05 Task 2 records it in Plan 001.
 3. **Which guest IRI should `who-can-open` print?** Recommendation: the key's original `issuedTo`.
+   - RESOLVED: the key's original `iot:issuedTo` (01-03 Task 1).
 4. **Visual layout of the real export** has not been looked at (loader acceptance was tried only with an empty document). Plan an early manual load after the first export, before lessons 1 and 7 and the screenshots.
+   - RESOLVED: covered by the human check in 01-01 Task 3, which loads the real export in the visualizer.
 
 ## Sources
 
