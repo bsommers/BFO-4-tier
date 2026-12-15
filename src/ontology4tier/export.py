@@ -6,6 +6,7 @@ The same files give the same bytes: nothing depends on load order or on rdflib's
 import json
 import math
 import re
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -16,6 +17,11 @@ from ontology4tier.rules import SH, SHAPES
 SCHEMA_VERSION = "1.0.0"
 DOCUMENT_ID = "o4t-hotel-4tier"
 TITLE = "Hotel 4-tier ontology"
+
+# The visualizer rejects a document over any of these. Read at call time.
+MAX_NODES = 10_000
+MAX_EDGES = 40_000
+MAX_BYTES = 10 * 1024 * 1024
 
 DATA_NAMESPACE = "https://example.org/o4t/data#"
 OBO = "http://purl.obolibrary.org/obo/"
@@ -119,6 +125,8 @@ def json_value(literal: Literal) -> str | int | float | bool:
     value = literal.toPython()
     if isinstance(value, bool | int):
         return value
+    if isinstance(value, datetime) and value.utcoffset() is not None:
+        return value.isoformat()  # always an explicit offset: +00:00, never Z
     if isinstance(value, Decimal | float) and math.isfinite(value):
         return float(value)
     return str(literal)
@@ -280,6 +288,10 @@ def to_scene(schema: Parts, data: Parts) -> dict:
     nodes += extra_nodes
     edges.update(extra_edges)
 
+    if len(nodes) > MAX_NODES:
+        raise ValueError(f"{len(nodes)} nodes is over MAX_NODES ({MAX_NODES})")
+    if len(edges) > MAX_EDGES:
+        raise ValueError(f"{len(edges)} edges is over MAX_EDGES ({MAX_EDGES})")
     return {
         "schemaVersion": SCHEMA_VERSION,
         "id": DOCUMENT_ID,
@@ -293,4 +305,8 @@ def to_scene(schema: Parts, data: Parts) -> dict:
 def dumps(doc: dict) -> str:
     """The document as text, byte for byte the same for the same content."""
     text = json.dumps(doc, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False)
-    return text + "\n"
+    text += "\n"
+    size = len(text.encode("utf-8"))
+    if size > MAX_BYTES:
+        raise ValueError(f"{size} bytes is over MAX_BYTES ({MAX_BYTES})")
+    return text
