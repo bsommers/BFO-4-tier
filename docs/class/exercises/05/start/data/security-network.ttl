@@ -1,0 +1,35 @@
+# Tier 4: network segments and the audit record of the check-in.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix iot: <https://example.org/o4t/iot#> .
+@prefix voc: <https://example.org/o4t/vocab#> .
+@prefix data: <https://example.org/o4t/data#> .
+
+<https://example.org/o4t/security-network> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-vocabulary> ;
+    owl:imports <https://example.org/o4t/tier3-iot-security> ;
+    owl:imports <https://example.org/o4t/hotel-ops> ;
+    owl:imports <https://example.org/o4t/smart-building> .
+
+data:Guest_VLAN_204 a iot:GuestVLAN ;
+    iot:vlanID 204 ;
+    iot:isolatedFrom data:POS_VLAN, data:BackOffice_VLAN ;
+    iot:routesTo data:Lobby_VLAN .
+data:Lobby_VLAN a iot:GuestVLAN ;
+    rdfs:label "lobby Wi-Fi VLAN" ;
+    iot:vlanID 30 ;
+    iot:isolatedFrom data:POS_VLAN, data:BackOffice_VLAN ;
+    iot:routesTo data:POS_VLAN .
+data:POS_VLAN a iot:RestrictedVLAN ;
+    mid:taggedWith voc:PaymentData ;
+    rdfs:label "point-of-sale VLAN" ;
+    iot:vlanID 10 .
+data:BackOffice_VLAN a iot:RestrictedVLAN ;
+    rdfs:label "back-office VLAN" ;
+    iot:vlanID 20 .
+
+data:AuditLog_99204 a mid:AuditLog ;
+    mid:records data:CheckIn_8841 ;
+    mid:references data:MobileKey_441, data:Guest_VLAN_204 .
