@@ -1,0 +1,41 @@
+# Tier 3: a spa on the hotel's grounds. A new domain on top of the middle tier and the hospitality
+# domain. It adds terms; it does not edit anything in Tier 1 or Tier 2.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix hosp: <https://example.org/o4t/hosp#> .
+@prefix spa: <https://example.org/o4t/spa#> .
+
+<https://example.org/o4t/tier3-spa> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier2-middle> ;
+    owl:imports <https://example.org/o4t/tier3-hospitality> .
+
+spa:TreatmentRoom a owl:Class ;
+    rdfs:label "treatment room" ;
+    rdfs:subClassOf mid:Facility .
+spa:Appointment a owl:Class ;
+    rdfs:label "appointment" ;
+    rdfs:subClassOf mid:InformationContentEntity ;
+    rdfs:comment "A booking for a treatment. It is information, not the treatment itself." .
+spa:TreatmentSession a owl:Class ;
+    rdfs:label "treatment session" ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:comment "The treatment as it happens, over a stretch of time." .
+
+spa:bookedBy a owl:ObjectProperty ;
+    rdfs:label "bookedBy" ;
+    rdfs:domain spa:Appointment ;
+    rdfs:range mid:Person .
+spa:chargedTo a owl:ObjectProperty ;
+    rdfs:label "chargedTo" ;
+    rdfs:domain spa:Appointment ;
+    rdfs:range hosp:Reservation .
+spa:inTreatmentRoom a owl:ObjectProperty ;
+    rdfs:label "inTreatmentRoom" ;
+    rdfs:domain spa:Appointment ;
+    rdfs:range spa:TreatmentRoom .
+spa:fulfils a owl:ObjectProperty ;
+    rdfs:label "fulfils" ;
+    rdfs:domain spa:TreatmentSession ;
+    rdfs:range spa:Appointment .

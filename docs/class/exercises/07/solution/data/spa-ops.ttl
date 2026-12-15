@@ -1,0 +1,26 @@
+# Tier 4: one spa appointment, charged to the stay of lesson 6. All names and numbers are invented.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix spa: <https://example.org/o4t/spa#> .
+@prefix data: <https://example.org/o4t/data#> .
+
+<https://example.org/o4t/spa-ops> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-spa> ;
+    owl:imports <https://example.org/o4t/hotel-ops> .
+
+data:TreatmentRoom_1 a spa:TreatmentRoom ;
+    rdfs:label "treatment room 1" .
+
+# Booked on the spa app's record of Jane, and charged to her stay in Room 204.
+data:Appointment_5001 a spa:Appointment ;
+    rdfs:label "massage, appointment 5001" ;
+    spa:bookedBy data:guest_spa_jane ;
+    spa:chargedTo data:res_8841 ;
+    spa:inTreatmentRoom data:TreatmentRoom_1 .
+
+data:TreatmentSession_5001 a spa:TreatmentSession ;
+    rdfs:label "massage, session 5001" ;
+    spa:fulfils data:Appointment_5001 ;
+    mid:occurredAt "2026-11-26T10:00:00+01:00"^^xsd:dateTime .

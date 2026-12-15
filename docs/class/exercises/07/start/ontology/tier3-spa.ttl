@@ -1,0 +1,17 @@
+# Tier 3: a spa on the hotel's grounds. Fill this file in; the lesson page says how.
+#
+# The namespace for the spa's terms is https://example.org/o4t/spa#
+# Declare it with:  @prefix spa: <https://example.org/o4t/spa#> .
+#
+# A Tier 3 file starts with a header like this one, which says what it builds on:
+#
+#   <https://example.org/o4t/tier3-spa> a owl:Ontology ;
+#       owl:imports <https://example.org/o4t/tier2-middle> ;
+#       owl:imports <https://example.org/o4t/tier3-hospitality> .
+#
+# Then declare your classes (owl:Class) and properties (owl:ObjectProperty), each with an
+# rdfs:label. Every class needs an rdfs:subClassOf that leads up to a Tier 2 term (mid:...) or a
+# BFO term, so it reaches Tier 1.
+#
+# Do not edit any file whose name starts tier1- or tier2-, and do not write a triple whose subject
+# is a mid: or BFO term. A new domain only adds.

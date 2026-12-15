@@ -1,0 +1,15 @@
+# Tier 4: spa instances. Fill this file in; the lesson page says how.
+#
+# Declare the prefixes you use, for example:
+#   @prefix spa: <https://example.org/o4t/spa#> .
+#   @prefix data: <https://example.org/o4t/data#> .
+#
+# A Tier 4 file starts with a header that says what it builds on:
+#
+#   <https://example.org/o4t/spa-ops> a owl:Ontology ;
+#       owl:imports <https://example.org/o4t/tier3-spa> ;
+#       owl:imports <https://example.org/o4t/hotel-ops> .
+#
+# Add at least one instance of one of your own classes. Link it to something that already
+# exists in the hotel data, for example data:res_8841 (a reservation) or data:guest_spa_jane
+# (a person). All names and numbers must be invented.
