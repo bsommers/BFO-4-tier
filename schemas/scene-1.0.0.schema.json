@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/o4t/schemas/scene-1.0.0.schema.json",
+  "title": "o4t scene document 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "graphs", "nodes", "edges"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "graphs": {"type": "array", "items": {"$ref": "#/$defs/graph"}},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "scalar": {"type": ["string", "number", "boolean"]},
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "tier"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "label": {"type": "string"},
+        "tier": {"enum": [1, 2, 3, 4]},
+        "domain": {"type": "string"},
+        "colorToken": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "tier", "graphId"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "uri": {"type": "string"},
+        "label": {"type": "string"},
+        "tier": {"enum": [1, 2, 3, 4]},
+        "graphId": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["class", "property", "shape", "instance", "event", "subgraph"]},
+        "description": {"type": "string"},
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {"$ref": "#/$defs/scalar"},
+              {"type": "array", "items": {"type": "string"}}
+            ]
+          }
+        },
+        "constraints": {"type": "array", "items": {"type": "string"}},
+        "sourceRef": {"type": "string"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "predicate"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "predicate": {"type": "string", "minLength": 1},
+        "label": {"type": "string"},
+        "directed": {"type": "boolean"},
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/scalar"}
+        }
+      }
+    }
+  }
+}

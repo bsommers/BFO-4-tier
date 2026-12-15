@@ -11,6 +11,8 @@ from pathlib import Path
 
 from rdflib import OWL, RDF, RDFS, SKOS, Graph, Literal, URIRef
 
+from ontology4tier.rules import SH, SHAPES
+
 SCHEMA_VERSION = "1.0.0"
 DOCUMENT_ID = "o4t-hotel-4tier"
 TITLE = "Hotel 4-tier ontology"
@@ -42,6 +44,14 @@ HIDDEN_TYPES = frozenset(
         RDF.Property,
     }
 )
+
+SHAPES_GRAPH = {
+    "id": "shapes",
+    "label": "Rules R1-R4",
+    "tier": 3,
+    "domain": "rules",
+    "colorToken": "tier-3",
+}
 
 PREFIXES = {
     str(RDF): "rdf",
@@ -133,6 +143,44 @@ def properties(graph: Graph, subject: URIRef, used: set[URIRef], table: dict[str
     return result
 
 
+def shape_nodes(ids: dict[URIRef, str], table: dict[str, str]) -> tuple[list[dict], dict]:
+    """One node per rule shape that targets a class, and an edge to each class it targets."""
+    shapes = Graph().parse(SHAPES, format="turtle")
+    nodes, edges = [], {}
+    for shape in sorted(
+        set(shapes.subjects(RDF.type, SH.NodeShape)) & set(shapes.subjects(SH.targetClass, None))
+    ):
+        if not isinstance(shape, URIRef):
+            continue
+        parts = {shape, *shapes.objects(shape, SH.property), *shapes.objects(shape, SH.sparql)}
+        messages = {str(m) for part in parts for m in shapes.objects(part, SH.message)}
+        ident = prefixed(str(shape), table)
+        node = {
+            "id": ident,
+            "uri": str(shape),
+            "label": local_name(str(shape)),
+            "tier": SHAPES_GRAPH["tier"],
+            "graphId": SHAPES_GRAPH["id"],
+            "kind": "shape",
+            "sourceRef": SHAPES.name,
+            "constraints": sorted(messages),
+        }
+        if (comment := smallest(shapes, shape, RDFS.comment)) is not None:
+            node["description"] = comment
+        nodes.append(node)
+        for target in shapes.objects(shape, SH.targetClass):
+            if target in ids:
+                name = prefixed(str(SH.targetClass), table)
+                edge = f"{ident}|{name}|{ids[target]}"
+                edges[edge] = {
+                    "id": edge,
+                    "source": ident,
+                    "target": ids[target],
+                    "predicate": name,
+                }
+    return nodes, edges
+
+
 def to_scene(schema: Parts, data: Parts) -> dict:
     """The scene document for these files. Raises ValueError if two things would share an id.
 
@@ -221,6 +269,16 @@ def to_scene(schema: Parts, data: Parts) -> dict:
                 "target": ids[target],
                 "predicate": name,
             }
+
+    extra_nodes, extra_edges = shape_nodes(ids, table)
+    if extra_nodes:
+        graphs[SHAPES_GRAPH["id"]] = dict(SHAPES_GRAPH)
+    for node in extra_nodes:
+        if node["id"] in owners:
+            raise ValueError(f"two nodes would both be {node['id']}")
+        owners[node["id"]] = URIRef(node["uri"])
+    nodes += extra_nodes
+    edges.update(extra_edges)
 
     return {
         "schemaVersion": SCHEMA_VERSION,
