@@ -1,0 +1,37 @@
+# Tier 4: the devices in Room 204 and the guest's mobile key.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iot: <https://example.org/o4t/iot#> .
+@prefix data: <https://example.org/o4t/data#> .
+
+<https://example.org/o4t/smart-building> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-iot-security> ;
+    owl:imports <https://example.org/o4t/hotel-ops> .
+
+data:Door_Lock_204 a iot:SmartLock ;
+    iot:installedOnRoom data:Room_204 .
+data:Thermostat_204 a iot:HVACController ;
+    iot:controlsRoom data:Room_204 ;
+    iot:targetTempCelsius 21.0 ;
+    iot:mode "Comfort" .
+data:Lighting_204 a iot:LightingSystem ;
+    iot:controlsRoom data:Room_204 ;
+    iot:activeScene "Welcome" .
+
+data:MobileKey_441 a iot:MobileKey ;
+    iot:unlocksDevice data:Door_Lock_204 ;
+    iot:forReservation data:res_8841 ;
+    iot:issuedTo data:guest_jane_doe ;
+    iot:isActive false .
+
+# Room 205 is ready for the next arrival.
+data:Door_Lock_205 a iot:SmartLock ;
+    iot:installedOnRoom data:Room_205 .
+data:Thermostat_205 a iot:HVACController ;
+    iot:controlsRoom data:Room_205 ;
+    iot:targetTempCelsius 18.0 ;
+    iot:mode "Eco" .
+data:Lighting_205 a iot:LightingSystem ;
+    iot:controlsRoom data:Room_205 ;
+    iot:activeScene "Off" .
