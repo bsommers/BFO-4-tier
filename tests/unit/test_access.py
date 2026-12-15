@@ -93,3 +93,41 @@ def test_naive_time_is_refused(graph):
 def test_unknown_room_is_refused(graph):
     with pytest.raises(ValueError):
         who_can_open(graph, DATA.Room_999, CHECK_IN)
+
+
+# D-05: guest records that share a non-blank loyalty number are one guest.
+SPA = DATA.guest_spa_jane
+LOYALTY = HOSP.loyaltyNumber
+
+
+def test_key_issued_to_another_record_of_the_guest_opens_the_room(graph):
+    graph.set((DATA.MobileKey_441, IOT.issuedTo, SPA))
+    assert who_can_open(graph, DATA.Room_204, CHECK_IN) == [
+        Grant(SPA, DATA.MobileKey_441, DATA.Door_Lock_204)
+    ]
+
+
+def test_record_without_a_loyalty_number_is_not_merged(graph):
+    graph.set((DATA.MobileKey_441, IOT.issuedTo, SPA))
+    graph.remove((SPA, LOYALTY, None))
+    assert who_can_open(graph, DATA.Room_204, CHECK_IN) == []
+
+
+def test_blank_numbers_are_never_merged(graph):
+    graph.set((DATA.MobileKey_441, IOT.issuedTo, SPA))
+    for record in (SPA, DATA.guest_jane_doe, DATA.guest_booking_j_doe):
+        graph.set((record, LOYALTY, Literal(" ")))
+    assert who_can_open(graph, DATA.Room_204, CHECK_IN) == []
+
+
+def test_namesake_is_not_merged(graph):
+    graph.set((DATA.MobileKey_441, IOT.issuedTo, DATA.guest_namesake))
+    assert who_can_open(graph, DATA.Room_204, CHECK_IN) == []
+
+
+def test_the_graph_is_not_changed_and_grants_are_sorted(graph):
+    graph.add((DATA.MobileKey_441, IOT.issuedTo, SPA))
+    before = set(graph)
+    grants = who_can_open(graph, DATA.Room_204, CHECK_IN)
+    assert set(graph) == before
+    assert [g.guest for g in grants] == sorted([DATA.guest_jane_doe, SPA], key=str)
