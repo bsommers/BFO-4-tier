@@ -38,7 +38,7 @@ has not approved.
   4. In lesson 7, the learner adds a spa domain without editing Tiers 1-2, exports it and sees it in the visualizer
   5. Reader can read "Why four tiers in a hotel" with screenshots from the export, and every claim in it is something the demo does
 
-**Plans:** 4/9 plans executed
+**Plans:** 5/9 plans executed
 
 Plans:
 **Wave 1**
@@ -50,7 +50,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 01-04-PLAN.md — Lesson harness (T15), lessons 1-2
-- [ ] 01-05-PLAN.md — Docs and site catalog for the new commands
+- [x] 01-05-PLAN.md — Docs and site catalog for the new commands
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 01-06-PLAN.md — Lessons 3-5
@@ -161,7 +161,7 @@ Phases execute in numeric order: 1, 2, 3, 4, 5, 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Finish the Class Demo | 4/9 | In Progress | - |
+| 1. Finish the Class Demo | 5/9 | In Progress | - |
 | 2. Domain Extension Path | 0/TBD | Not started | - |
 | 3. Open Interoperability | 0/TBD | Not started | - |
 | 4. Remaining Domains | 0/TBD | Not started | - |

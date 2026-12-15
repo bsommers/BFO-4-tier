@@ -15,7 +15,7 @@ written during roadmapping that the owner has not confirmed. `REQ-` names point 
 - [x] **EXP-01**: User can run `o4t export` and get a JSON scene document (`schemaVersion` `1.0.0`, Plan 001 section 4.4) that matches `schemas/scene-1.0.0.schema.json` and is byte-identical between runs in any load order (T12; REQ-scene-export)
 - [x] **EXP-02**: User can load the exported document in the ontology visualizer; with `OGV_DIR` set its own loader accepts it, and without it the test is reported as skipped (T13; REQ-scene-export)
 - [x] **EXP-03**: User can check and export 5,000 instances in under 30 s (T14; REQ-scene-export)
-- [x] **CLI-01**: User can run `o4t who-can-open ROOM --at TIME` (Plan 001 section 4.3 contract, not yet on the command line)
+- [x] **CLI-01**: User can run `o4t who-can-open ROOM --at TIME` (Plan 001 section 4.3 contract)
 
 ### Course
 
