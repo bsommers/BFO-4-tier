@@ -17,33 +17,30 @@ stays separate.
 `queries/who_can_open.rq`. A grant needs a lock on the room, an active key for it, a reservation for
 that guest and room covering `at`, a check-in by `at` and no check-out.
 
-It raises `ValueError` for a time without a timezone or an unknown room. It has no command yet.
+It raises `ValueError` for a time without a timezone or an unknown room.
 
 It reports **entitlement**. A key still marked active without one is not listed; that is rule
 [R2](rules.md)'s finding.
 
-It does **not** merge records itself. `check` merges first, so merge before querying if a key and
-its reservation might name different records. The answer then names the surviving IRI:
+It merges guest records itself, exactly as `check` does, so a key and its reservation may name
+different records of the same person. The query runs on the merged graph, and each grant names the
+record the key was issued to, not the surviving IRI. Records are merged only on a shared, non-blank
+loyalty number.
+
+The command asks it:
 
 ```bash
-uv run python - <<'PY'
-from datetime import datetime
-from pathlib import Path
-
-from rdflib import Namespace
-
-from ontology4tier.access import who_can_open
-from ontology4tier.identity import merge_guests
-from ontology4tier.loader import load
-
-DATA = Namespace("https://example.org/o4t/data#")
-graph = load(sorted(Path("ontology").glob("*.ttl")) + sorted(Path("data").glob("*.ttl")))
-at = datetime.fromisoformat("2026-11-25T12:00:00Z")
-for grant in who_can_open(merge_guests(graph), DATA.Room_204, at):
-    print(*(term.n3(graph.namespace_manager) for term in grant))
-PY
+uv run o4t who-can-open Room_204 --at 2026-11-25T12:00:00Z
 ```
 
 ```text
-data:guest_booking_j_doe data:MobileKey_441 data:Door_Lock_204
+data:guest_jane_doe data:MobileKey_441 data:Door_Lock_204
 ```
+
+In the sample data the key and the reservation both name `guest_jane_doe`, so the line shows that
+record. If the reservation named `guest_booking_j_doe` instead, the shared `LN-1001` would still
+make them one guest and the same line would appear; the grant always names the record the key was
+issued to. With a time outside the stay, or after check-out, the command prints `no one`.
+
+Like `check`, the command continues from `output/state/state.ttl` when an earlier `apply` left one,
+and `--fresh` ignores it. See [Running](running.md#where-the-instances-come-from).

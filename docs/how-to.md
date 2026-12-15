@@ -69,6 +69,63 @@ Rename the reservation a key points at. Nothing is checked and the exit code is 
 
 ![Terminal: unknown term error, exit 2](assets/examples/bad-input.svg)
 
+## Ask who can open a room
+
+```bash
+uv run o4t who-can-open Room_204 --at 2026-11-25T12:00:00Z
+```
+
+```text
+data:guest_jane_doe data:MobileKey_441 data:Door_Lock_204
+```
+
+Each line is a guest, the key issued to that guest and the lock it opens. Try a time after the
+stay and it prints `no one`. See [Identity and access](identity-and-access.md#who-can-open-a-room).
+
+## Export the model and open it in the visualizer
+
+```bash
+uv run o4t export
+```
+
+```text
+exported: 81 nodes, 117 edges -> output/hotel-4tier.json
+```
+
+Open the separate ontology graph visualizer and load `output/hotel-4tier.json` with its file
+button. The four tiers appear with the rules R1-R4 as a fifth group of shapes. Export reads
+`data/`, not the state of earlier events, unless you pass `--data output/state`.
+
+## Run events one after another
+
+```bash
+uv run o4t apply events/check-in-8850.json
+uv run o4t apply events/check-out-8841.json
+uv run o4t check --at 2026-11-27T12:00:00Z
+```
+
+Each command continues from `output/state/state.ttl`, and says so on standard error.
+
+## Go back to the seed data
+
+```bash
+uv run o4t check --at 2026-11-25T12:00:00Z --fresh
+```
+
+`--fresh` ignores the state file for one command and leaves it in place. To make every command
+start from `data/` again, delete the folder: `rm -rf output/state`.
+
+## Try your own files
+
+Put them in a folder with `ontology/` and `data/` inside, then pass the folder:
+
+```bash
+uv run o4t check --at 2026-11-25T12:00:00Z --overlay my-work
+```
+
+A file with the same name as one in the repository replaces it; a new name is added. The overlay
+is read from the seed data, not the state file, and the repository's own files are not changed.
+
 ## Run the check in CI
 
 This repository has no CI workflow. A step for one could be:
@@ -99,3 +156,10 @@ For test failures read `target/verify/<stage>/fail.txt`, then `log` beside it.
 | `nothing to check: the data has no rooms` | no `hosp:Room` in the data | include the room records |
 | `is used as ... but is not typed as one` | a missing `a` statement | add the type |
 | `o4t is not installed` in tests | environment not synced | `uv sync` |
+| `using state file output/state/state.ttl ...` on standard error | an earlier `apply` left a state file, and this command continues from it | add `--fresh`, or `rm -rf output/state` |
+| `argument --data: not allowed with argument --fresh` | both options given | use one of them |
+| `overlay is not a directory: ...` | wrong `--overlay` path | point at the folder that holds `ontology/` or `data/` |
+| `... holds .ttl files at its top level; use ontology/ or data/` | files placed directly in the overlay folder | move them into `ontology/` or `data/` |
+| `no .ttl files in .../ontology or .../data` | the overlay folder is empty | add at least one `.ttl` file |
+| `unknown room ...` or `not a room name: ...` | `who-can-open` was given a name the data does not have | use a name like `Room_204` |
+| `error: state.ttl: ...` | the state file is damaged | `rm -rf output/state` |
