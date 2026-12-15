@@ -1,0 +1,13 @@
+{
+  "bfo:MaterialEntity": 1,
+  "bfo:Role": 1,
+  "bfo:Process": 1,
+  "mid:Person": 2,
+  "mid:InformationContentEntity": 2,
+  "hosp:Reservation": 3,
+  "hosp:GuestRole": 3,
+  "iot:MobileKey": 3,
+  "iot:VLAN": 3,
+  "Room_204": 4,
+  "MobileKey_441": 4
+}
