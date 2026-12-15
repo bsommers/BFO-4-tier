@@ -29,6 +29,8 @@ CATALOG = [
     ("command", "o4t check --at TIME", "check rules R1-R4 at a time", "running.md"),
     ("command", "o4t check --data DIR", "check another directory of instances", "running.md"),
     ("command", "o4t apply EVENT.json", "check a guest in or out, or refuse", "running.md"),
+    ("command", "o4t export", "write the scene file for the visualizer", "running.md"),
+    ("command", "o4t who-can-open ROOM", "who may open a room at a time", "identity-and-access.md"),
     ("command", "scripts/verify.sh", "lint and tests", "running.md"),
     ("python", "who_can_open", "who may open a room at a time", "identity-and-access.md"),
     ("python", "merge_guests", "join guest records on loyalty number", "identity-and-access.md"),
