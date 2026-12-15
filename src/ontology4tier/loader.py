@@ -33,7 +33,8 @@ def literal_problem(term) -> str | None:
     return None
 
 
-def load(paths: Iterable[Path]) -> Graph:
+def load_parts(paths: Iterable[Path]) -> tuple[list[tuple[Path, Graph]], Graph]:
+    """Each file's own graph, in the order given, and all of them merged. All checks apply."""
     parts: list[tuple[Path, Graph]] = []
     for path in map(Path, paths):
         try:
@@ -41,7 +42,9 @@ def load(paths: Iterable[Path]) -> Graph:
                 data = stream.read(MAX_BYTES + 1)
             if len(data) > MAX_BYTES:
                 raise LoadError(path.name, f"larger than {MAX_BYTES} bytes")
-            parts.append((path, Graph().parse(data=data.decode("utf-8"), format="turtle")))
+            # No default bindings: a part's prefixes are the ones its file declares.
+            part = Graph(bind_namespaces="none")
+            parts.append((path, part.parse(data=data.decode("utf-8"), format="turtle")))
         except LoadError:
             raise
         except Exception as error:  # rdflib raises several unrelated parser types
@@ -72,4 +75,8 @@ def load(paths: Iterable[Path]) -> Graph:
         )
         if unknown:
             raise LoadError(path.name, f"unknown term {unknown[0]}")
-    return merged
+    return parts, merged
+
+
+def load(paths: Iterable[Path]) -> Graph:
+    return load_parts(paths)[1]
