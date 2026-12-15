@@ -27,6 +27,7 @@ has not approved.
 ## Phase Details
 
 ### Phase 1: Finish the Class Demo
+
 **Goal**: A student can take all seven lessons on the hotel model, from reading the tiers to viewing their own spa domain in the visualizer
 **Depends on**: Nothing (first phase; Plan 001 Tasks 1-4 are done)
 **Requirements**: EXP-01, EXP-02, EXP-03, CLI-01, CRS-01, PUB-01
@@ -36,11 +37,12 @@ has not approved.
   3. Learner works through the 7 lessons, and each exercise fails on its start state and passes after its solution; `o4t who-can-open Room_204 --at TIME` answers the lesson 4 question
   4. In lesson 7, the learner adds a spa domain without editing Tiers 1-2, exports it and sees it in the visualizer
   5. Reader can read "Why four tiers in a hotel" with screenshots from the export, and every claim in it is something the demo does
-**Plans:** 9 plans
+
+**Plans:** 1/9 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — `o4t export`, visualizer loader test, scene schema (T12, T13)
+- [x] 01-01-PLAN.md — `o4t export`, visualizer loader test, scene schema (T12, T13)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 01-02-PLAN.md — Export limits and edge cases, 5,000-instance budget (T14)
@@ -69,6 +71,7 @@ Plans:
 - `tests/stress/` is empty, so T14 needs a real test; an empty tier currently passes silently.
 
 ### Phase 2: Domain Extension Path
+
 **Goal**: A learner can add a new domain by writing only new files
 **Depends on**: Phase 1
 **Requirements**: FND-01, FND-02, FND-03, DOM-01
@@ -78,6 +81,7 @@ Plans:
   3. User exports the software development domain and sees it in the visualizer
   4. Maintainer changes the namespace IRI with one documented step, and `scripts/verify.sh` still passes
   5. Hotel lessons behave as they did after Phase 1
+
 **Plans**: TBD
 
 **Planning notes:**
@@ -86,6 +90,7 @@ Plans:
 - Before planning, ask whether Plan 001's dependency limit still applies.
 
 ### Phase 3: Open Interoperability
+
 **Goal**: People using standard ontology tools get the same model and the same answers as `o4t` users
 **Depends on**: Phase 2
 **Requirements**: IOP-01, IOP-02, IOP-03
@@ -93,6 +98,7 @@ Plans:
   1. User runs the published shapes in a standard SHACL validator and gets the same findings as `o4t check`, or a visible failure, never a silent pass
   2. User opens the ontology in Protégé without network access, with all imports resolved and no errors
   3. User exports to Turtle, JSON-LD and RDF/XML, and reading each file back gives the same triples
+
 **Plans**: TBD
 
 **Planning notes:**
@@ -100,6 +106,7 @@ Plans:
 - Known gaps: the injected check-time triple, the local re-declaration of BFO terms, and ignored `owl:imports`. Document each deliberate departure from BFO and CCO.
 
 ### Phase 4: Remaining Domains
+
 **Goal**: Users can study and query product management, IoT, cybersecurity and AI as domains in the same four tiers
 **Depends on**: Phase 3
 **Requirements**: DOM-02, DOM-03, DOM-04, DOM-05
@@ -108,12 +115,14 @@ Plans:
   2. User checks IoT data and cybersecurity data with no hotel data loaded
   3. User exports each domain and sees it in the visualizer
   4. Existing hotel and software development checks and lessons still pass, and any shared concept added to the middle tier is listed with its reason
+
 **Plans**: TBD
 
 **Planning notes:**
 - IoT and network security exist only as parts of the hotel demo (`tier3-iot-security.ttl`); they need separating.
 
 ### Phase 5: Live Integration and Graph Database
+
 **Goal**: Users can work with the model live in the visualizer, another ontology tool and a graph database
 **Depends on**: Phase 3 (Phase 4 is not required)
 **Requirements**: INT-01, INT-02, GDB-01
@@ -122,12 +131,14 @@ Plans:
   2. User loads the model into the chosen graph database and the project's queries give the same results as the file-based run
   3. User sends the model to another ontology tool over a live connection and reads it back without hand-editing files
   4. Learner can still complete the Phase 1 lessons after the integration work
+
 **Plans**: TBD
 
 **Planning notes:**
 - Decide before planning: the graph database, the other exchange tool, and whether Plan 001's dependency and visualizer limits apply. A live link may need a visualizer change in its own repository.
 
 ### Phase 6: Course, Articles and Book
+
 **Goal**: A newcomer can learn ontologies from the course, and readers can follow the work in articles and a book
 **Depends on**: Phases 1-5
 **Requirements**: CRS-02, CRS-03, PUB-02, PUB-03
@@ -136,6 +147,7 @@ Plans:
   2. Learner can follow course lessons on further domains, interoperability and the graph database, each with an exercise that fails and then passes
   3. Reader can read the project's articles on Substack
   4. Owner has a complete book draft reusing the course and article material, and the public repository contains none of the manuscript
+
 **Plans**: TBD
 
 **Planning notes:**
@@ -149,7 +161,7 @@ Phases execute in numeric order: 1, 2, 3, 4, 5, 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Finish the Class Demo | 0/9 | Not started | - |
+| 1. Finish the Class Demo | 1/9 | In Progress | - |
 | 2. Domain Extension Path | 0/TBD | Not started | - |
 | 3. Open Interoperability | 0/TBD | Not started | - |
 | 4. Remaining Domains | 0/TBD | Not started | - |
