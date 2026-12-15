@@ -1,0 +1,84 @@
+# Tier 4: one stay. All people, rooms and numbers are invented.
+# This is a stay in progress. Once the stay has ended the key is still marked active,
+# so o4t check reports rule R2 on purpose (lesson 6).
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mid: <https://example.org/o4t/mid#> .
+@prefix hosp: <https://example.org/o4t/hosp#> .
+@prefix iot: <https://example.org/o4t/iot#> .
+@prefix voc: <https://example.org/o4t/vocab#> .
+@prefix data: <https://example.org/o4t/data#> .
+
+<https://example.org/o4t/hotel-ops> a owl:Ontology ;
+    owl:imports <https://example.org/o4t/tier3-vocabulary> ;
+    owl:imports <https://example.org/o4t/tier3-hospitality> .
+
+# The property system's record of the guest.
+data:guest_jane_doe a mid:Person ;
+    rdfs:label "Jane Doe" ;
+    hosp:loyaltyNumber "LN-1001" ;
+    mid:bearerOf data:GuestRole_8841 ;
+    iot:assignedToVLAN data:Guest_VLAN_204 .
+data:GuestRole_8841 a hosp:GuestRole .
+
+# The same person as a booking site and a spa app recorded them.
+data:guest_booking_j_doe a mid:Person ;
+    rdfs:label "J. Doe" ;
+    hosp:loyaltyNumber "LN-1001" .
+data:guest_spa_jane a mid:Person ;
+    rdfs:label "Jane D." .
+
+# A different person with the same name.
+data:guest_namesake a mid:Person ;
+    rdfs:label "Jane Doe" ;
+    hosp:loyaltyNumber "LN-2002" .
+
+data:Room_204 a hosp:Room ;
+    hosp:roomNumber "204" ;
+    hosp:status "Occupied" ;
+    hosp:adjoinsRoom data:Room_205 .
+data:Room_205 a hosp:Room ;
+    hosp:roomNumber "205" ;
+    hosp:status "Available" .
+data:Room_206 a hosp:Room ;
+    hosp:roomNumber "206" ;
+    hosp:status "OutOfOrder" .
+
+data:res_8841 a hosp:Reservation ;
+    rdfs:label "Reservation 8841" ;
+    hosp:forGuest data:guest_jane_doe ;
+    hosp:reservesRoom data:Room_204 ;
+    hosp:startsAt "2026-11-24T15:00:00Z"^^xsd:dateTime ;
+    hosp:endsAt "2026-11-27T11:00:00Z"^^xsd:dateTime .
+
+data:CheckIn_8841 a hosp:CheckInEvent ;
+    mid:occurredAt "2026-11-24T15:15:00Z"^^xsd:dateTime ;
+    hosp:executesReservation data:res_8841 .
+
+# Held only for the length of the stay.
+data:PaymentToken_8841 a hosp:TemporaryPaymentToken ;
+    mid:taggedWith voc:PaymentData ;
+    hosp:holdsDataFor data:res_8841 .
+data:IDScan_8841 a hosp:IDVerificationScan ;
+    mid:taggedWith voc:IdentityData ;
+    hosp:holdsDataFor data:res_8841 .
+
+# A second stay, booked and not yet checked in (events/check-in-8850.json).
+data:guest_sam_rivera a mid:Person ;
+    rdfs:label "Sam Rivera" ;
+    hosp:loyaltyNumber "LN-3003" .
+data:res_8850 a hosp:Reservation ;
+    rdfs:label "Reservation 8850" ;
+    hosp:forGuest data:guest_sam_rivera ;
+    hosp:reservesRoom data:Room_205 ;
+    hosp:startsAt "2026-11-25T15:00:00Z"^^xsd:dateTime ;
+    hosp:endsAt "2026-11-28T11:00:00Z"^^xsd:dateTime .
+
+# Booked into a room that is out of order, so check-in is refused (events/check-in-206.json).
+data:res_8860 a hosp:Reservation ;
+    rdfs:label "Reservation 8860" ;
+    hosp:forGuest data:guest_namesake ;
+    hosp:reservesRoom data:Room_206 ;
+    hosp:startsAt "2026-11-25T15:00:00Z"^^xsd:dateTime ;
+    hosp:endsAt "2026-11-26T11:00:00Z"^^xsd:dateTime .
