@@ -38,7 +38,7 @@ has not approved.
   4. In lesson 7, the learner adds a spa domain without editing Tiers 1-2, exports it and sees it in the visualizer
   5. Reader can read "Why four tiers in a hotel" with screenshots from the export, and every claim in it is something the demo does
 
-**Plans:** 9/9 plans executed
+**Plans:** 9/10 plans executed
 
 Plans:
 **Wave 1**
@@ -61,6 +61,9 @@ Plans:
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [x] 01-09-PLAN.md — Article "Why four tiers in a hotel" and close-out
+
+**Wave 7** *(gap closure; blocked on Wave 6 completion)*
+- [ ] 01-10-PLAN.md — Check inside the 30 s budget through the installed command (EXP-03)
 
 **Planning notes:**
 - Follow Plan 001 sections 4.3, 4.4 and 6-9. Limits: only `rdflib` and `pyshacl`; never write into the visualizer's checkout. `scripts/verify.sh` passes after each task.
@@ -161,7 +164,7 @@ Phases execute in numeric order: 1, 2, 3, 4, 5, 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Finish the Class Demo | 9/9 | In Progress | - |
+| 1. Finish the Class Demo | 9/10 | In Progress | - |
 | 2. Domain Extension Path | 0/TBD | Not started | - |
 | 3. Open Interoperability | 0/TBD | Not started | - |
 | 4. Remaining Domains | 0/TBD | Not started | - |
