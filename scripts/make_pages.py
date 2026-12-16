@@ -75,6 +75,7 @@ ARTICLES = [
     ("why-you-need-4-tier-ontology.md", "Why you need a 4-tier ontology"),
     ("a-4-tier-ontology-for-software-delivery.md", "A 4-tier ontology for software delivery"),
     ("tracing-a-release-through-a-knowledge-graph.md", "Tracing a release through a knowledge graph"),
+    ("why-four-tiers-in-a-hotel.md", "Why four tiers in a hotel"),
 ]
 HUB = [
     ("usermanual/README.md", "User manual"),
