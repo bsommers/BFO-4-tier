@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Finish the Class Demo
-status: executing
-stopped_at: Completed 01-09-PLAN.md
-last_updated: "2026-12-16T04:32:19.101Z"
-last_activity: 2026-12-14
+status: verifying
+stopped_at: Completed 01-10-PLAN.md
+last_updated: "2026-12-16T04:47:31.253Z"
+last_activity: 2026-12-15
 last_activity_desc: Phase 01 execution started
-state_head: fa70029205d43a6a8556c33b94e5b2980ccf6cbe
+state_head: 7b7298a44c1bf90a83e770b6a9b431278a765d5b
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 10
-  completed_plans: 9
+  completed_plans: 10
   percent: 0
 ---
 
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 
 ## Current Position
 
-Phase: 01 (Finish the Class Demo) — READY TO EXECUTE
-Plan: 9 of 9
-Status: Ready to execute
-Last activity: 2026-12-14 — Phase 01 execution started
+Phase: 01 (Finish the Class Demo) — EXECUTING
+Plan: 10 of 10
+Status: Phase complete — ready for verification
+Last activity: 2026-12-15 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -64,6 +64,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P07 | 1 session | 2 tasks | 12 files |
 | Phase 01 P08 | 17min | 2 tasks | 5 files |
 | Phase 01 P09 | 12min | 2 tasks | 9 files |
+| Phase 01 P10 | 4min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. No ADRs; nothing is 
 - [Phase 01]: Lesson 7 checker asks for the shape of the export (new tier-3 graph, classes reaching tier 1, linked tier-4 instances), never the solution's names
 - [Phase 01]: Article spa screenshot selects the spa appointment so the inspector names its links to the guest and reservation (01-08)
 - [Phase 01]: Article 2 climbs MobileKey_441 to BFO by script output; the screenshot is described as showing only the Tier 3 and Tier 2 lineage (01-09)
+- [Phase 01]: rules.check hands pyshacl a private Graph subclass that caches prepared queries; rdflib and pyshacl are not patched (01-10)
 
 ### Pending Todos
 
@@ -105,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-16T00:41:17.121Z
-Stopped at: Completed 01-09-PLAN.md
+Last session: 2026-12-16T04:47:31.233Z
+Stopped at: Completed 01-10-PLAN.md
 Resume file: None
