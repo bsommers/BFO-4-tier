@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Finish the Class Demo
 status: executing
-stopped_at: Completed 01-07-PLAN.md
-last_updated: "2026-12-15T23:41:38.575Z"
+stopped_at: Completed 01-08-PLAN.md
+last_updated: "2026-12-16T00:36:52.948Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 01 execution started
-state_head: 68a3bf002da0d7287890cb9fc3977ff64f7e6430
+state_head: 6d4d6a27d770043e8cdecc1c54fe74c7da953104
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 9
-  completed_plans: 7
+  completed_plans: 8
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 01 (Finish the Class Demo) — EXECUTING
-Plan: 8 of 9
+Plan: 9 of 9
 Status: Ready to execute
 Last activity: 2026-12-14 — Phase 01 execution started
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P05 | 20min | 3 tasks | 13 files |
 | Phase 01 P06 | 40min | 3 tasks | 14 files |
 | Phase 01 P07 | 1 session | 2 tasks | 12 files |
+| Phase 01 P08 | 17min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. No ADRs; nothing is 
 - [Phase 01]: Lesson checkers report loader errors in learner files as AssertionError; a missing work folder fails with the copy command and never reads the main model
 - [Phase 01]: Lesson 4 merges guest records by adding the missing loyalty number; the key stays issued to the spa record
 - [Phase 01]: Lesson 7 checker asks for the shape of the export (new tier-3 graph, classes reaching tier 1, linked tier-4 instances), never the solution's names
+- [Phase 01]: Article spa screenshot selects the spa appointment so the inspector names its links to the guest and reservation (01-08)
 
 ### Pending Todos
 
@@ -101,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-15T23:41:38.557Z
-Stopped at: Completed 01-07-PLAN.md
+Last session: 2026-12-16T00:36:52.931Z
+Stopped at: Completed 01-08-PLAN.md
 Resume file: None
