@@ -2,11 +2,12 @@
 
 import json
 import os
+import shutil
+import subprocess
 import time
 
 from rdflib import RDF, Graph
 
-from ontology4tier.cli import main
 from ontology4tier.export import MAX_EDGES, MAX_NODES
 
 STAYS = 556  # nine instances each: 5,004
@@ -58,7 +59,10 @@ data:MobileKey_{n} a iot:MobileKey ;
 """
 
 
-def test_t14_check_and_export_5000_instances(tmp_path, capsys):
+def test_t14_check_and_export_5000_instances(tmp_path):
+    """Times the installed `o4t` command in subprocesses: what a user waits for."""
+    command = shutil.which("o4t")
+    assert command, "o4t is not installed"
     data = tmp_path / "data"
     data.mkdir()
     source = HEADER + "".join(STAY.format(n=1000 + i) for i in range(STAYS))
@@ -68,18 +72,28 @@ def test_t14_check_and_export_5000_instances(tmp_path, capsys):
     assert len(typed) >= 5000
     out = tmp_path / "scene.json"
 
+    def run(*args):
+        return subprocess.run(
+            [command, *args],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+
     started = time.perf_counter()
-    checked = main(["check", "--at", AT, "--data", str(data)])
-    exported = main(["export", "--data", str(data), "--out", str(out)])
+    checked = run("check", "--at", AT, "--data", str(data))
+    exported = run("export", "--data", str(data), "--out", str(out))
     elapsed = time.perf_counter() - started
 
-    printed = capsys.readouterr().out
     print(
-        f"T14: {len(typed)} instances, check + export took {elapsed:.1f} s on {os.cpu_count()} cores"
+        f"T14: {len(typed)} instances, check + export took {elapsed:.1f} s on {os.cpu_count()} cores,"
+        f" 1-minute load {os.getloadavg()[0]:.2f}"
     )
-    assert checked == 0
-    assert "no findings" in printed
-    assert exported == 0
+    assert checked.returncode == 0, checked.stderr
+    assert "no findings" in checked.stdout
+    assert exported.returncode == 0, exported.stderr
     doc = json.loads(out.read_text(encoding="utf-8"))
     assert len(doc["nodes"]) <= MAX_NODES
     assert len(doc["edges"]) <= MAX_EDGES

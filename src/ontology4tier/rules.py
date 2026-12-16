@@ -6,6 +6,7 @@ from typing import NamedTuple
 
 from pyshacl import validate
 from rdflib import RDF, XSD, Graph, Literal, Namespace, URIRef
+from rdflib.plugins.sparql import prepareQuery
 
 from ontology4tier.identity import merge_guests
 from ontology4tier.loader import literal_problem
@@ -24,6 +25,34 @@ class Finding(NamedTuple):
     message: str
 
 
+class _PreparedGraph(Graph):
+    """A data graph that parses each rule query once; pyshacl asks again for every focus node."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._prepared = {}
+
+    def query(
+        self,
+        query_object,
+        processor="sparql",
+        result="sparql",
+        initNs=None,
+        initBindings=None,
+        use_store_provided=True,
+        **kwargs,
+    ):
+        if isinstance(query_object, str):
+            text = query_object
+            query_object = self._prepared.get(text)
+            if query_object is None:
+                query_object = prepareQuery(text, initNs=initNs or dict(self.namespaces()))
+                self._prepared[text] = query_object
+        return super().query(
+            query_object, processor, result, initNs, initBindings, use_store_provided, **kwargs
+        )
+
+
 def check(graph: Graph, at: datetime) -> list[Finding]:
     """Every rule violation at `at`, sorted. Raises ValueError if the check cannot be made."""
     if at.utcoffset() is None:
@@ -34,7 +63,8 @@ def check(graph: Graph, at: datetime) -> list[Finding]:
     if not any(graph.subjects(RDF.type, ROOM)):
         raise ValueError("nothing to check: the data has no rooms")
 
-    facts = merge_guests(graph)
+    merged = merge_guests(graph)
+    facts = _PreparedGraph(merged.store, merged.identifier)  # same triples, no copy
     facts.remove((None, CLOCK_TIME, None))
     facts.add((CLOCK, CLOCK_TIME, Literal(at.isoformat(), datatype=XSD.dateTime)))
 

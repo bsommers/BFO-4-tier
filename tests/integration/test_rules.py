@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pytest
 from rdflib import RDF, XSD, Literal, Namespace
+from rdflib.plugins.sparql import processor
 
 from ontology4tier.loader import load
-from ontology4tier.rules import check
+from ontology4tier.rules import Finding, check
 
 ROOT = Path(__file__).parents[2]
 PATHS = sorted((ROOT / "ontology").glob("*.ttl")) + sorted((ROOT / "data").glob("*.ttl"))
@@ -190,3 +191,148 @@ def test_a_graph_with_nothing_to_check_is_refused(graph):
 def test_r1_unknown_status(graph):
     graph.set((DATA.Room_204, HOSP.status, Literal("occupied")))
     assert found(graph) == [("R1", DATA.Room_204)]
+
+
+def add_second_stay(graph):
+    """A second complete, clean stay next to the seed one, so each rule query has two focus nodes."""
+    graph.add((DATA.guest_second, RDF.type, MID.Person))
+    graph.add((DATA.Room_207, RDF.type, HOSP.Room))
+    graph.add((DATA.Room_207, HOSP.roomNumber, Literal("207")))
+    graph.add((DATA.Room_207, HOSP.status, Literal("Occupied")))
+    graph.add((DATA.res_second, RDF.type, HOSP.Reservation))
+    graph.add((DATA.res_second, HOSP.forGuest, DATA.guest_second))
+    graph.add((DATA.res_second, HOSP.reservesRoom, DATA.Room_207))
+    graph.add((DATA.res_second, HOSP.startsAt, when("2026-11-24T15:00:00Z")))
+    graph.add((DATA.res_second, HOSP.endsAt, when("2026-11-27T11:00:00Z")))
+    graph.add((DATA.CheckIn_second, RDF.type, HOSP.CheckInEvent))
+    graph.add((DATA.CheckIn_second, MID.occurredAt, when("2026-11-24T15:15:00Z")))
+    graph.add((DATA.CheckIn_second, HOSP.executesReservation, DATA.res_second))
+    for item, kind in (
+        (DATA.PaymentToken_second, HOSP.TemporaryPaymentToken),
+        (DATA.IDScan_second, HOSP.IDVerificationScan),
+    ):
+        graph.add((item, RDF.type, kind))
+        graph.add((item, HOSP.holdsDataFor, DATA.res_second))
+    graph.add((DATA.Door_Lock_207, RDF.type, IOT.SmartLock))
+    graph.add((DATA.Door_Lock_207, IOT.installedOnRoom, DATA.Room_207))
+    graph.add((DATA.MobileKey_second, RDF.type, IOT.MobileKey))
+    graph.add((DATA.MobileKey_second, IOT.unlocksDevice, DATA.Door_Lock_207))
+    graph.add((DATA.MobileKey_second, IOT.forReservation, DATA.res_second))
+    graph.add((DATA.MobileKey_second, IOT.issuedTo, DATA.guest_second))
+    graph.add((DATA.MobileKey_second, IOT.isActive, Literal(True)))
+    graph.add((DATA.Guest_VLAN_207, RDF.type, IOT.GuestVLAN))
+    graph.add((DATA.Guest_VLAN_207, IOT.isolatedFrom, DATA.POS_VLAN))
+    graph.add((DATA.Guest_VLAN_207, IOT.isolatedFrom, DATA.BackOffice_VLAN))
+
+
+STAY_NODES = {
+    "seed": {
+        "key": DATA.MobileKey_441,
+        "reservation": DATA.res_8841,
+        "check_in": DATA.CheckIn_8841,
+        "lock": DATA.Door_Lock_204,
+        "vlan": DATA.Guest_VLAN_204,
+        "token": DATA.PaymentToken_8841,
+        "scan": DATA.IDScan_8841,
+    },
+    "second": {
+        "key": DATA.MobileKey_second,
+        "reservation": DATA.res_second,
+        "check_in": DATA.CheckIn_second,
+        "lock": DATA.Door_Lock_207,
+        "vlan": DATA.Guest_VLAN_207,
+        "token": DATA.PaymentToken_second,
+        "scan": DATA.IDScan_second,
+    },
+}
+
+
+def key_finding(stay, message):
+    return Finding("R2", stay["key"], message)
+
+
+def end_early(graph, stay):
+    graph.set((stay["reservation"], HOSP.endsAt, when("2026-11-25T11:00:00Z")))
+    return [key_finding(stay, "active, but no reservation covers this time")]
+
+
+def check_in_late(graph, stay):
+    graph.set((stay["check_in"], MID.occurredAt, when("2026-11-25T13:00:00Z")))
+    return [key_finding(stay, "active, but the guest has not checked in")]
+
+
+def checked_out(graph, stay):
+    event = DATA.CheckOut_broken
+    graph.add((event, RDF.type, HOSP.CheckOutEvent))
+    graph.add((event, HOSP.settlesReservation, stay["reservation"]))
+    graph.add((event, MID.occurredAt, when("2026-11-25T09:30:00Z")))
+    return [
+        key_finding(stay, "active, but the guest has checked out"),
+        Finding("R4", stay["scan"], "still held after check-out"),
+        Finding("R4", stay["token"], "still held after check-out"),
+    ]
+
+
+def other_guest(graph, stay):
+    graph.set((stay["key"], IOT.issuedTo, DATA.guest_namesake))
+    message = "active, but issued to someone other than the reservation's guest"
+    return [key_finding(stay, message)]
+
+
+def no_lock(graph, stay):
+    graph.remove((stay["key"], IOT.unlocksDevice, None))
+    return [key_finding(stay, "active, but it names no lock")]
+
+
+def other_room(graph, stay):
+    graph.set((stay["lock"], IOT.installedOnRoom, DATA.Room_205))
+    return [key_finding(stay, f"active, but {stay['lock']} is not on the reserved room")]
+
+
+def not_isolated(graph, stay):
+    graph.remove((stay["vlan"], IOT.isolatedFrom, DATA.POS_VLAN))
+    return [Finding("R3", stay["vlan"], f"not declared isolated from {DATA.POS_VLAN}")]
+
+
+def routed(graph, stay):
+    graph.add((stay["vlan"], IOT.routesTo, DATA.POS_VLAN))
+    return [Finding("R3", stay["vlan"], f"has a route to {DATA.POS_VLAN}")]
+
+
+def test_two_clean_stays_have_no_findings(graph):
+    add_second_stay(graph)
+    assert check(graph, DURING) == []
+
+
+@pytest.mark.parametrize("name", ["seed", "second"])
+@pytest.mark.parametrize(
+    "broken",
+    [
+        end_early,
+        check_in_late,
+        checked_out,
+        other_guest,
+        no_lock,
+        other_room,
+        not_isolated,
+        routed,
+    ],
+)
+def test_each_sparql_constraint_reports_only_the_broken_stay(graph, broken, name):
+    add_second_stay(graph)
+    expected = broken(graph, STAY_NODES[name])
+    assert check(graph, DURING) == sorted(expected)
+
+
+def test_each_rule_query_is_parsed_once(graph, monkeypatch):
+    add_second_stay(graph)
+    parsed = []
+    parse = processor.parseQuery
+
+    def record(text):
+        parsed.append(text)
+        return parse(text)
+
+    monkeypatch.setattr(processor, "parseQuery", record)
+    check(graph, DURING)
+    assert parsed and len(parsed) == len(set(parsed))
