@@ -32,6 +32,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
   `apply` left one, and say so on standard error. Use `--fresh` to start from `data/`.
 - `who_can_open` merges guest records that share a loyalty number, as `check` does, and names the
   record the key was issued to.
+- `o4t check` parses each rule query once, so large checks are much faster; findings are unchanged.
 
 ## [0.1.0] - 2026-12-12
 
