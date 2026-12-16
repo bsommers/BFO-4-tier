@@ -19,13 +19,13 @@ written during roadmapping that the owner has not confirmed. `REQ-` names point 
 
 ### Course
 
-- [ ] **CRS-01**: Learner can work through the 7 lessons of Plan 001 section 8; each exercise fails on its start state and passes after its solution (T15; REQ-class-lessons)
+- [x] **CRS-01**: Learner can work through the 7 lessons of Plan 001 section 8; each exercise fails on its start state and passes after its solution (T15; REQ-class-lessons)
 - [ ] **CRS-02**: Learner can take a full ontology course that goes beyond the hotel demo to further domains, interoperability and graph database use (REQ-ontology-course) (proposed)
 - [ ] **CRS-03**: A new learner completes the course exercises and extends the ontology to a new domain using only the course material (owner success metric)
 
 ### Publishing
 
-- [ ] **PUB-01**: Reader can read "Why four tiers in a hotel" (`articles/why-four-tiers-in-a-hotel.md`, Plan 001 section 9) with screenshots from the export, claiming only what the demo does (REQ-hotel-article)
+- [x] **PUB-01**: Reader can read "Why four tiers in a hotel" (`articles/why-four-tiers-in-a-hotel.md`, Plan 001 section 9) with screenshots from the export, claiming only what the demo does (REQ-hotel-article)
 - [ ] **PUB-02**: Reader can read the project's articles on Substack (REQ-substack-articles) (proposed)
 - [ ] **PUB-03**: Owner has a complete book draft that reuses the course and article material, with no manuscript content in the public repository (REQ-book) (proposed: "complete draft")
 
@@ -82,8 +82,8 @@ Candidates from the codebase map, not requested by the owner. Not in the roadmap
 | EXP-02 | Phase 1 | Complete |
 | EXP-03 | Phase 1 | Complete |
 | CLI-01 | Phase 1 | Complete |
-| CRS-01 | Phase 1 | Pending |
-| PUB-01 | Phase 1 | Pending |
+| CRS-01 | Phase 1 | Complete |
+| PUB-01 | Phase 1 | Complete |
 | FND-01 | Phase 2 | Pending |
 | FND-02 | Phase 2 | Pending |
 | FND-03 | Phase 2 | Pending |

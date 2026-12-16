@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Finish the Class Demo
-status: executing
-stopped_at: Completed 01-08-PLAN.md
-last_updated: "2026-12-16T00:36:52.948Z"
+status: verifying
+stopped_at: Completed 01-09-PLAN.md
+last_updated: "2026-12-16T00:41:17.140Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 01 execution started
-state_head: 6d4d6a27d770043e8cdecc1c54fe74c7da953104
+state_head: cf1807a5be05193ddf93739b0da563be2926a4ab
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
   percent: 0
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 
 Phase: 01 (Finish the Class Demo) — EXECUTING
 Plan: 9 of 9
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-14 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -63,6 +63,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P06 | 40min | 3 tasks | 14 files |
 | Phase 01 P07 | 1 session | 2 tasks | 12 files |
 | Phase 01 P08 | 17min | 2 tasks | 5 files |
+| Phase 01 P09 | 12min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. No ADRs; nothing is 
 - [Phase 01]: Lesson 4 merges guest records by adding the missing loyalty number; the key stays issued to the spa record
 - [Phase 01]: Lesson 7 checker asks for the shape of the export (new tier-3 graph, classes reaching tier 1, linked tier-4 instances), never the solution's names
 - [Phase 01]: Article spa screenshot selects the spa appointment so the inspector names its links to the guest and reservation (01-08)
+- [Phase 01]: Article 2 climbs MobileKey_441 to BFO by script output; the screenshot is described as showing only the Tier 3 and Tier 2 lineage (01-09)
 
 ### Pending Todos
 
@@ -103,6 +105,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-16T00:36:52.931Z
-Stopped at: Completed 01-08-PLAN.md
+Last session: 2026-12-16T00:41:17.121Z
+Stopped at: Completed 01-09-PLAN.md
 Resume file: None
