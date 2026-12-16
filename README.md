@@ -19,9 +19,10 @@ which carries its own sample data, so its counts differ from this repository's.
 
 <img src="docs/diagrams/tiers.svg" alt="One door lock followed up the four tiers" width="640">
 
-**Status:** tiers 1-4, the loader, guest-record merging, the `who_can_open` query, rules R1-R4, and
-the `o4t check`, `o4t who-can-open`, `o4t apply` and `o4t export` commands exist. The class in
-[`docs/class/`](docs/class/README.md) is not complete.
+**Status:** tiers 1-4, the loader, guest-record merging, rules R1-R4, the `o4t check`,
+`o4t who-can-open`, `o4t apply` and `o4t export` commands, and a [class of seven
+lessons](docs/class/README.md) with exercises and checks exist. The model holds and checks records;
+it controls no lock, network or property system.
 
 ## Features
 
@@ -84,6 +85,7 @@ earlier `apply` left, and say so on standard error. Otherwise they read `data/`.
 
 | Read | For |
 |---|---|
+| [Class](docs/class/README.md) | seven hands-on lessons, with exercises, solutions and checks |
 | [Documentation hub](docs/README.md) | index and reading order |
 | [User manual](docs/usermanual/README.md) | step-by-step chapters |
 | [Purpose](docs/purpose.md) | why this exists, and what it does not protect against |
@@ -101,6 +103,7 @@ earlier `apply` left, and say so on standard error. Otherwise they read `data/`.
 |---|---|
 | [What is a 4-tier ontology?](articles/what-is-a-4-tier-ontology.md) | the structure, using the hotel model |
 | [Why you need a 4-tier ontology](articles/why-you-need-4-tier-ontology.md) | the case across IT, development and security |
+| [Why four tiers in a hotel](articles/why-four-tiers-in-a-hotel.md) | one check-in, one mistake, one stale key and a new spa domain, with commands you can run |
 | [A 4-tier ontology for software delivery](articles/a-4-tier-ontology-for-software-delivery.md) | a companion model: cloud, CI/CD, security, operations |
 | [Tracing a release through a knowledge graph](articles/tracing-a-release-through-a-knowledge-graph.md) | what that graph can answer, and what it cannot |
 
@@ -121,7 +124,7 @@ earlier `apply` left, and say so on standard error. Otherwise they read `data/`.
 | `spec/` | original notes and build specification |
 | `events/` | example event files for `o4t apply` |
 | `schemas/` | the JSON Schema of the scene file |
-| `docs/class/` | the class lessons, in progress |
+| `docs/class/` | the class: seven lessons, their exercise folders and checks |
 | `output/` | generated files (the scene file, `state/`, lesson work folders), not tracked |
 
 All people, rooms and numbers in the data are invented.

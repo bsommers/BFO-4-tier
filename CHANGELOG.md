@@ -11,6 +11,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/) and
 - Two articles on a four-tier ontology for software delivery, with two diagrams.
 - Articles are readable on the site.
 - Apache License 2.0.
+- A class of seven lessons in `docs/class/`, each with a start folder, a solution and a check
+  (plan Task 6).
+- The article "Why four tiers in a hotel", with three screenshots taken from this model's export
+  and a capture script (plan Task 7).
 - `o4t apply` for check-in and check-out events, with example event files (plan Task 4).
 - SKOS data-sensitivity tags, with a query that follows broader tags.
 - A second and third sample reservation, and devices for Room 205.

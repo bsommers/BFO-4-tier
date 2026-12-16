@@ -45,6 +45,16 @@ def test_there_are_lessons():
     assert CHECKERS, "no docs/class/test_lesson_NN.py found"
 
 
+def test_the_class_has_its_seven_lessons_linked_in_order():
+    assert NUMBERS == [f"{n:02d}" for n in range(1, 8)]
+    text = (CLASS_DIR / "README.md").read_text(encoding="utf-8")
+    links = [t.split("#")[0] for t in re.findall(r"\]\(([^)\s]+)\)", text) if "://" not in t]
+    missing = [t for t in links if not (CLASS_DIR / t).is_file()]
+    assert not missing, f"the class index has links that do not resolve: {missing}"
+    pages = [t for t in links if re.fullmatch(r"\d\d-[a-z0-9-]+\.md", t)]
+    assert [p[:2] for p in pages] == NUMBERS
+
+
 @pytest.mark.parametrize("number", PARAMS)
 def test_fails_on_start(number):
     with pytest.raises(AssertionError):

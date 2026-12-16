@@ -9,3 +9,5 @@
 5. [Asking questions](05-asking-questions.md)
 6. [Changing the model](06-changing-the-model.md)
 7. [Troubleshooting and FAQ](07-troubleshooting-and-faq.md)
+
+To learn by doing, take the [class](../class/README.md): seven lessons with exercises and checks.
